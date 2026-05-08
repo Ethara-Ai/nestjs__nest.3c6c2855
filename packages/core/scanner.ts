@@ -256,9 +256,6 @@ export class DependenciesScanner {
   }
 
   public reflectDynamicMetadata(cls: Type<Injectable>, token: string) {
-    if (!cls || !cls.prototype) {
-      return;
-    }
     this.reflectInjectables(cls, token, GUARDS_METADATA);
     this.reflectInjectables(cls, token, INTERCEPTORS_METADATA);
     this.reflectInjectables(cls, token, EXCEPTION_FILTERS_METADATA);

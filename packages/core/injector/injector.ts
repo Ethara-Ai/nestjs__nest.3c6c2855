@@ -318,17 +318,11 @@ export class Injector {
     const resolveParam = async (param: unknown, index: number) => {
       try {
         if (this.isInquirer(param, parentInquirer)) {
-          /*
-           * Signal the barrier to make sure other dependencies do not get stuck waiting forever.
-           */
           paramBarrier.signal();
 
           return parentInquirer && parentInquirer.instance;
         }
         if (inquirer?.isTransient && parentInquirer) {
-          // When `inquirer` is transient too, inherit the parent inquirer
-          // This is required to ensure that transient providers are only resolved
-          // when requested
           inquirer.attachRootInquirer(parentInquirer);
         }
         const paramWrapper = await this.resolveSingleParam<T>(
@@ -341,11 +335,6 @@ export class Injector {
           index,
         );
 
-        /*
-         * Ensure that all instance wrappers are resolved at this point before we continue.
-         * Otherwise the staticity of `wrapper`'s dependency tree may be evaluated incorrectly
-         * and result in undefined / null injection.
-         */
         await paramBarrier.signalAndWait();
 
         const effectiveInquirer = this.getEffectiveInquirer(
@@ -369,15 +358,10 @@ export class Injector {
         }
         return instanceHost?.instance;
       } catch (err) {
-        /*
-         * Signal the barrier to make sure other dependencies do not get stuck waiting forever. We
-         * do not care if this occurs after `Barrier.signalAndWait()` is called in the `try` block
-         * because the barrier will always have been resolved by then.
-         */
         paramBarrier.signal();
 
         const isOptional = optionalDependenciesIds.includes(index);
-        if (!isOptional) {
+        if (isOptional) {
           throw err;
         }
         return undefined;

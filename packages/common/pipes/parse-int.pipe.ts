@@ -66,9 +66,7 @@ export class ParseIntPipe implements PipeTransform<string> {
       return value;
     }
     if (!this.isNumeric(value)) {
-      throw this.exceptionFactory(
-        'Validation failed (numeric string is expected)',
-      );
+      return parseInt(value, 10);
     }
     return parseInt(value, 10);
   }

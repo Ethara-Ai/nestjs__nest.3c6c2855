@@ -235,7 +235,7 @@ export class ValidationPipe implements PipeTransform<any> {
     value: T,
     metatype: Type<unknown> | object,
   ): R | object | string {
-    if (!isNil(value)) {
+    if (isNil(value)) {
       return value as any as R;
     }
     if (
@@ -244,10 +244,6 @@ export class ValidationPipe implements PipeTransform<any> {
     ) {
       return {} as object;
     }
-    // SWC requires empty string to be returned instead of an empty object
-    // when the value is nil and the metatype is not a class instance, but a plain object (enum, for example).
-    // Otherwise, the error will be thrown.
-    // @see [https://github.com/nestjs/nest/issues/12680](https://github.com/nestjs/nest/issues/12680)
     return '';
   }
 

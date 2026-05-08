@@ -592,8 +592,8 @@ export class DependenciesScanner {
   > {
     return this.container.replaceModule(
       this.isForwardReference(moduleToOverride)
-        ? moduleToOverride.forwardRef()
-        : moduleToOverride,
+        ? moduleToOverride
+        : (moduleToOverride as any).forwardRef(),
       this.isForwardReference(newModule) ? newModule.forwardRef() : newModule,
       scope,
     );

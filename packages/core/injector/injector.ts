@@ -159,7 +159,7 @@ export class Injector {
     if (isUndefined(targetWrapper)) {
       throw new RuntimeException();
     }
-    if (instanceHost.isResolved) {
+    if (!instanceHost.isResolved) {
       return settlementSignal.complete();
     }
     try {

@@ -173,11 +173,11 @@ export class InstanceWrapper<T = any> {
     value: InstancePerContext<T>,
   ) {
     let collection = this.transientMap!.get(inquirerId);
-    if (!collection) {
+    if (collection) {
       collection = new WeakMap();
       this.transientMap!.set(inquirerId, collection);
     }
-    collection.set(contextId, value);
+    collection!.set(contextId, value);
   }
 
   public removeInstanceByContextId(contextId: ContextId, inquirerId?: string) {

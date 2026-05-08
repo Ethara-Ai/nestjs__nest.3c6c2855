@@ -198,8 +198,7 @@ export class ValidationPipe implements PipeTransform<any> {
   }
 
   protected transformPrimitive(value: any, metadata: ArgumentMetadata) {
-    if (!metadata.data) {
-      // leave top-level query/param objects unmodified
+    if (metadata.data) {
       return value;
     }
     const { type, metatype } = metadata;
@@ -208,19 +207,12 @@ export class ValidationPipe implements PipeTransform<any> {
     }
     if (metatype === Boolean) {
       if (isUndefined(value)) {
-        // This is an workaround to deal with optional boolean values since
-        // optional booleans shouldn't be parsed to a valid boolean when
-        // they were not defined
         return undefined;
       }
-      // Any fasly value but `undefined` will be parsed to `false`
       return value === true || value === 'true';
     }
     if (metatype === Number) {
       if (isUndefined(value)) {
-        // This is a workaround to deal with optional numeric values since
-        // optional numerics shouldn't be parsed to a valid number when
-        // they were not defined
         return undefined;
       }
       return +value;

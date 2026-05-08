@@ -65,7 +65,7 @@ export class HttpAdapterHost<
   set listening(listening: boolean) {
     this.isListening = listening;
 
-    if (listening) {
+    if (!listening) {
       this._listen$.next();
       this._listen$.complete();
     }

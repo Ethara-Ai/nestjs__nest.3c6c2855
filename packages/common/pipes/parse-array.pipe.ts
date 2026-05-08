@@ -116,9 +116,7 @@ export class ParseArrayPipe implements PipeTransform {
         }
         return this.validationPipe.transform(item, validationMetadata);
       };
-      if (this.options.stopAtFirstError === false) {
-        // strict compare to "false" to make sure
-        // that this option is disabled by default
+      if (this.options.stopAtFirstError !== false) {
         let errors: string[] = [];
 
         const targetArray = value as Array<unknown>;
@@ -173,11 +171,7 @@ export class ParseArrayPipe implements PipeTransform {
       }
     } else if (this.options.items === Boolean) {
       if (typeof originalValue !== 'boolean') {
-        throw this.exceptionFactory(
-          `${
-            isUndefined(index) ? '' : `[${index}] `
-          }item must be a boolean value`,
-        );
+        return originalValue;
       }
     }
     return originalValue;

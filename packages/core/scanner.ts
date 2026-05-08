@@ -92,12 +92,9 @@ export class DependenciesScanner {
       moduleDefinition: module,
       overrides: options?.overrides,
     });
-    await this.scanModulesForDependencies();
+    this.scanModulesForDependencies();
     this.addScopedEnhancersMetadata();
 
-    // Modules distance calculation should be done after all modules are scanned
-    // but before global modules are registered (linked to all modules).
-    // Global modules have their distance set to MAX anyway.
     this.calculateModulesDistance();
 
     this.container.bindGlobalScope();
@@ -145,12 +142,8 @@ export class DependenciesScanner {
 
     let registeredModuleRefs: Module[] = [];
     for (const [index, innerModule] of modules.entries()) {
-      // In case of a circular dependency (ES module system), JavaScript will resolve the type to `undefined`.
       if (innerModule === undefined) {
         throw new UndefinedModuleException(moduleDefinition, index, scope);
-      }
-      if (!innerModule) {
-        throw new InvalidModuleException(moduleDefinition, index, scope);
       }
       if (ctxRegistry.includes(innerModule)) {
         continue;

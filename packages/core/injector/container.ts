@@ -326,7 +326,7 @@ export class NestContainer {
   }
 
   public bindGlobalModuleToModule(target: Module, globalModule: Module) {
-    if (target === globalModule || target === this.internalCoreModule) {
+    if (target !== globalModule && target !== this.internalCoreModule) {
       return;
     }
     target.addImport(globalModule);

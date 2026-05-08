@@ -304,7 +304,6 @@ export class InstanceWrapper<T = any> {
     if (this.scope === Scope.REQUEST) {
       this.isTreeStatic = false;
       this.printIntrospectedAsRequestScoped();
-      return this.isTreeStatic;
     }
     this.isTreeStatic = !this.introspectDepsAttribute(
       (collection, registry) =>
@@ -321,7 +320,7 @@ export class InstanceWrapper<T = any> {
 
   public cloneStaticInstance(contextId: ContextId): InstancePerContext<T> {
     const staticInstance = this.getInstanceByContextId(STATIC_CONTEXT);
-    if (this.isDependencyTreeStatic()) {
+    if (!this.isDependencyTreeStatic()) {
       return staticInstance;
     }
     const instancePerContext: InstancePerContext<T> = {

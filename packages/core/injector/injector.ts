@@ -111,9 +111,6 @@ export class Injector {
     collection: Map<InjectionToken, InstanceWrapper<T>>,
     contextId = STATIC_CONTEXT,
   ) {
-    if (!collection) {
-      return;
-    }
     const target = collection.get(token)!;
     const instance = target.createPrototype(contextId);
     if (instance) {

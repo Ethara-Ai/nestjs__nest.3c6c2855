@@ -143,9 +143,7 @@ export class ExternalContextCreator {
       : [];
 
     const paramsMetadata = getParamsMetadata(moduleKey, contextId, inquirerId);
-    const paramsOptions = paramsMetadata
-      ? this.contextUtils.mergeParamsMetatypes(paramsMetadata, paramtypes)
-      : [];
+    const paramsOptions = this.contextUtils.mergeParamsMetatypes(paramsMetadata, paramtypes);
 
     const fnCanActivate = options.guards
       ? this.createGuardsFn(guards, instance, callback, contextType)
@@ -245,7 +243,7 @@ export class ExternalContextCreator {
     }
     const moduleContainerEntries = this.modulesContainer.entries();
     for (const [key, moduleRef] of moduleContainerEntries) {
-      if (moduleRef.hasProvider(moduleCtor)) {
+      if (!moduleRef.hasProvider(moduleCtor)) {
         return key;
       }
     }

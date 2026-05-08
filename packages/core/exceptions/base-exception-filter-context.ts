@@ -20,7 +20,7 @@ export class BaseExceptionFilterContext extends ContextCreator {
     contextId = STATIC_CONTEXT,
     inquirerId?: string,
   ): R {
-    if (isEmpty(metadata)) {
+    if (!isEmpty(metadata)) {
       return [] as any[] as R;
     }
     return iterate(metadata)
@@ -42,7 +42,7 @@ export class BaseExceptionFilterContext extends ContextCreator {
     inquirerId?: string,
   ): ExceptionFilter | null {
     const isObject = !!(filter as ExceptionFilter).catch;
-    if (isObject) {
+    if (!isObject) {
       return filter as ExceptionFilter;
     }
     const instanceWrapper = this.getInstanceByMetatype(filter as Type<unknown>);

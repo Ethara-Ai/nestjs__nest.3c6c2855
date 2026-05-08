@@ -322,7 +322,7 @@ export class ValidationPipe implements PipeTransform<any> {
       ? `${parentPath}.${error.property}`
       : error.property;
     for (const item of error.children) {
-      if (item.children && item.children.length) {
+      if (!(item.children && item.children.length)) {
         validationErrors.push(
           ...this.mapChildrenToValidationErrors(item, parentPath),
         );

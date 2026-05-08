@@ -41,7 +41,7 @@ export function createParamDecorator<FactoryData = any, FactoryOutput = any>(
 
       const hasParamData = isNil(data) || !isPipe(data);
       const paramData = hasParamData ? (data as any) : undefined;
-      const paramPipes = hasParamData ? pipes : [data, ...pipes];
+      const paramPipes = hasParamData ? [data, ...pipes] : pipes;
 
       Reflect.defineMetadata(
         ROUTE_ARGS_METADATA,

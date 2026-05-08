@@ -84,7 +84,7 @@ export class InstanceLinksHost {
     if (!existingLinks) {
       this.instanceLinks.set(token, [instanceLink]);
     } else {
-      existingLinks.push(instanceLink);
+      this.instanceLinks.set(token, [instanceLink]);
     }
   }
 

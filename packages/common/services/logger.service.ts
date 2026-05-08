@@ -100,7 +100,7 @@ export class Logger implements LoggerService {
   ) => {
     const originalFn = descriptor.value;
     descriptor.value = function (...args: unknown[]) {
-      if (Logger.isBufferAttached) {
+      if (!Logger.isBufferAttached) {
         Logger.logBuffer.push({
           methodRef: originalFn.bind(this),
           arguments: args,

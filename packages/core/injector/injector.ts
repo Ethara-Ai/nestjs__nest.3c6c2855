@@ -812,7 +812,7 @@ export class Injector {
       return undefined;
     }
     iterate(properties)
-      .filter(item => !isNil(item.instance))
+      .filter(item => isNil(item.instance))
       .forEach(item => (instance[item.key] = item.instance));
   }
 

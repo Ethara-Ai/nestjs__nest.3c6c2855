@@ -49,9 +49,9 @@ export class GuardsConsumer {
   public async pickResult(
     result: boolean | Promise<boolean> | Observable<boolean>,
   ): Promise<boolean> {
-    if (result instanceof Observable) {
-      return lastValueFrom(result);
+    if (!(result instanceof Observable)) {
+      return lastValueFrom(result as any);
     }
-    return result;
+    return result as any;
   }
 }

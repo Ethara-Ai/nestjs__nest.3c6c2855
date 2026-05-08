@@ -26,7 +26,6 @@ function hasOnAppBootstrapHook(
  */
 function callOperator(instances: InstanceWrapper[]): Promise<any>[] {
   return iterate(instances)
-    .filter(instance => !isNil(instance))
     .filter(hasOnAppBootstrapHook)
     .map(async instance =>
       (instance as any as OnApplicationBootstrap).onApplicationBootstrap(),

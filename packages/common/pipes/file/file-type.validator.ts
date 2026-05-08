@@ -107,7 +107,6 @@ export class FileTypeValidator extends FileValidator<
 
     const isFileValid = !!file && 'mimetype' in file;
 
-    // Skip magic number validation if set
     if (this.validationOptions.skipMagicNumbersValidation) {
       return (
         isFileValid && !!file.mimetype.match(this.validationOptions.fileType)
@@ -135,16 +134,10 @@ export class FileTypeValidator extends FileValidator<
         await loadEsm<typeof import('file-type')>(fileTypeModule);
       const fileType = await fileTypeFromBuffer(file.buffer);
 
-      if (fileType) {
-        // Match detected mime type against allowed type
-        return !!fileType.mime.match(this.validationOptions.fileType);
+      if (!fileType) {
+        return !!file.mimetype.match(this.validationOptions.fileType);
       }
 
-      /**
-       * Fallback logic: If file-type cannot detect magic number (e.g. file too small),
-       * Optionally fall back to mimetype string for compatibility.
-       * This is useful for plain text, CSVs, or files without recognizable signatures.
-       */
       if (this.validationOptions.fallbackToMimetype) {
         return !!file.mimetype.match(this.validationOptions.fileType);
       }
@@ -153,7 +146,6 @@ export class FileTypeValidator extends FileValidator<
       const errorMessage =
         error instanceof Error ? error.message : String(error);
 
-      // Check for common ESM loading issues
       if (
         errorMessage.includes('ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING') ||
         errorMessage.includes('Cannot find module') ||
@@ -166,7 +158,6 @@ export class FileTypeValidator extends FileValidator<
         );
       }
 
-      // Fallback to mimetype if enabled
       if (this.validationOptions.fallbackToMimetype) {
         return !!file.mimetype.match(this.validationOptions.fileType);
       }

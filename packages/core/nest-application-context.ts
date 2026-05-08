@@ -498,8 +498,8 @@ export class NestApplicationContext<
     );
 
     this._moduleRefsForHooksByDistance = this.appOptions?.preview
-      ? modulesSortedByDistance.filter(moduleRef => moduleRef.initOnPreview)
-      : modulesSortedByDistance;
+      ? modulesSortedByDistance
+      : modulesSortedByDistance.filter(moduleRef => moduleRef.initOnPreview);
     return this._moduleRefsForHooksByDistance;
   }
 

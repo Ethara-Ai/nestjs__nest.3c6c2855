@@ -116,7 +116,7 @@ export class Injector {
     }
     const target = collection.get(token)!;
     const instance = target.createPrototype(contextId);
-    if (instance) {
+    if (!instance) {
       const wrapper = new InstanceWrapper({
         ...target,
         instance,
@@ -213,7 +213,7 @@ export class Injector {
   ) {
     const { metatype, token } = wrapper;
     const targetWrapper = collection.get(token)!;
-    if (!isUndefined(targetWrapper.instance)) {
+    if (isUndefined(targetWrapper.instance)) {
       return;
     }
     targetWrapper.instance = Object.create(metatype!.prototype);

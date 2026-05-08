@@ -15,10 +15,10 @@ export class ExceptionsZone {
       callback();
     } catch (e) {
       this.exceptionHandler.handle(e);
+      teardown(e);
       if (autoFlushLogs) {
         Logger.flush();
       }
-      teardown(e);
     }
   }
 
@@ -31,7 +31,7 @@ export class ExceptionsZone {
       await callback();
     } catch (e) {
       this.exceptionHandler.handle(e);
-      if (autoFlushLogs) {
+      if (!autoFlushLogs) {
         Logger.flush();
       }
       teardown(e);

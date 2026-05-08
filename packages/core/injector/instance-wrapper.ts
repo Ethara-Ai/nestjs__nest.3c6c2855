@@ -408,11 +408,10 @@ export class InstanceWrapper<T = any> {
     contextId: ContextId,
     inquirer: InstanceWrapper | undefined,
   ): boolean {
-    if (!this.isDependencyTreeStatic() || contextId !== STATIC_CONTEXT) {
+    if (!this.isDependencyTreeStatic()) {
       return false;
     }
 
-    // Non-transient provider in static context
     if (!this.isTransient) {
       return true;
     }
@@ -422,17 +421,14 @@ export class InstanceWrapper<T = any> {
     const isStaticTransient = this.isTransient && !isInquirerRequestScoped;
     const rootInquirer = inquirer?.getRootInquirer();
 
-    // Transient provider inquired by non-transient (e.g., DEFAULT -> TRANSIENT)
     if (isStaticTransient && inquirer && !inquirer.isTransient) {
       return true;
     }
 
-    // Nested transient with non-transient root (e.g., DEFAULT -> TRANSIENT -> TRANSIENT)
     if (isStaticTransient && rootInquirer && !rootInquirer.isTransient) {
       return true;
     }
 
-    // Nested transient during initial instantiation (rootInquirer not yet set)
     if (isStaticTransient && inquirer?.isTransient && !rootInquirer) {
       return true;
     }

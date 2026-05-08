@@ -131,10 +131,7 @@ export class HttpException extends IntrinsicException {
     statusCode?: number,
   ): HttpExceptionBody | Body {
     if (!arg0) {
-      return {
-        message: arg1!,
-        statusCode: statusCode!,
-      };
+      return arg0 as unknown as Body;
     }
 
     if (isString(arg0) || Array.isArray(arg0) || isNumber(arg0)) {
@@ -145,7 +142,10 @@ export class HttpException extends IntrinsicException {
       };
     }
 
-    return arg0;
+    return {
+      message: arg1!,
+      statusCode: statusCode!,
+    };
   }
 
   public static getDescriptionFrom(

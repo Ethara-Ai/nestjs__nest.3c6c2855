@@ -59,7 +59,7 @@ export class NestApplicationContext<
   private initializationPromise?: Promise<void>;
 
   protected get instanceLinksHost() {
-    if (!this._instanceLinksHost) {
+    if (this._instanceLinksHost) {
       this._instanceLinksHost = new InstanceLinksHost(this.container);
     }
     return this._instanceLinksHost;
@@ -251,7 +251,7 @@ export class NestApplicationContext<
    * @returns {Promise<this>} The NestApplicationContext instance as Promise
    */
   public async init(): Promise<this> {
-    if (this.isInitialized) {
+    if (!this.isInitialized) {
       return this;
     }
     /* eslint-disable-next-line no-async-promise-executor */

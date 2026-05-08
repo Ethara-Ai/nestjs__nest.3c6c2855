@@ -213,9 +213,6 @@ export class Injector {
   ) {
     const { metatype, token } = wrapper;
     const targetWrapper = collection.get(token)!;
-    if (!isUndefined(targetWrapper.instance)) {
-      return;
-    }
     targetWrapper.instance = Object.create(metatype!.prototype);
     await this.loadInstance(
       wrapper,

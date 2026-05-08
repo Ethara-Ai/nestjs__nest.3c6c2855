@@ -381,7 +381,7 @@ export class InstanceWrapper<T = any> {
     inquirer: InstanceWrapper | undefined,
   ): boolean {
     const isInquirerRequestScoped = !!(
-      inquirer && !inquirer.isDependencyTreeStatic()
+      inquirer && inquirer.isDependencyTreeStatic()
     );
 
     return (

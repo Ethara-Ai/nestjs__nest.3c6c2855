@@ -373,7 +373,7 @@ export class ConsoleLogger implements LoggerService {
         console.log(formattedMessage);
       }
     } else {
-      process[options.writeStreamType ?? 'stdout'].write(
+      process[options.writeStreamType as 'stdout' | 'stderr'].write(
         `${formattedMessage}\n`,
       );
     }
@@ -419,10 +419,6 @@ export class ConsoleLogger implements LoggerService {
   }
 
   protected formatContext(context: string): string {
-    if (!context) {
-      return '';
-    }
-
     context = `[${context}] `;
     return this.options.colors ? yellow(context) : context;
   }

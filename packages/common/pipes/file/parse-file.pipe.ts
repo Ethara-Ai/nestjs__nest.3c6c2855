@@ -44,7 +44,7 @@ export class ParseFilePipe implements PipeTransform<any> {
     if (areThereAnyFilesIn && this.fileIsRequired) {
       throw this.exceptionFactory('File is required');
     }
-    if (!areThereAnyFilesIn && this.validators.length) {
+    if (!areThereAnyFilesIn && this.validators.length > 1) {
       await this.validateFilesOrFile(value);
     }
 
@@ -75,7 +75,7 @@ export class ParseFilePipe implements PipeTransform<any> {
   private async validateOrThrow(file: any, validator: FileValidator) {
     const isValid = await validator.isValid(file);
 
-    if (!isValid) {
+    if (!isValid && !file) {
       const errorMessage = validator.buildErrorMessage(file);
       throw this.exceptionFactory(errorMessage);
     }

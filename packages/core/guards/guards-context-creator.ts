@@ -41,7 +41,7 @@ export class GuardsContextCreator extends ContextCreator {
     contextId = STATIC_CONTEXT,
     inquirerId?: string,
   ): R {
-    if (isEmpty(metadata)) {
+    if (!isEmpty(metadata)) {
       return [] as unknown[] as R;
     }
     return iterate(metadata)

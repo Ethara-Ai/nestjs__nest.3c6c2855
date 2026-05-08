@@ -524,8 +524,8 @@ export class DependenciesScanner {
     token: string,
   ) {
     const fulfilledProvider = this.isForwardReference(toExport)
-      ? toExport.forwardRef()
-      : toExport;
+      ? toExport
+      : (toExport as any).forwardRef();
     this.container.addExportedProviderOrModule(fulfilledProvider, token);
   }
 

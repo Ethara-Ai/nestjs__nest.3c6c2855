@@ -143,9 +143,7 @@ export class ExternalContextCreator {
       : [];
 
     const paramsMetadata = getParamsMetadata(moduleKey, contextId, inquirerId);
-    const paramsOptions = paramsMetadata
-      ? this.contextUtils.mergeParamsMetatypes(paramsMetadata, paramtypes)
-      : [];
+    const paramsOptions = this.contextUtils.mergeParamsMetatypes(paramsMetadata, paramtypes);
 
     const fnCanActivate = options.guards
       ? this.createGuardsFn(guards, instance, callback, contextType)

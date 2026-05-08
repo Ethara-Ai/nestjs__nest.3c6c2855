@@ -35,7 +35,7 @@ export class ParseFilePipe implements PipeTransform<any> {
       (error => new HttpErrorByCode[errorHttpStatusCode](error));
 
     this.validators = validators;
-    this.fileIsRequired = fileIsRequired ?? true;
+    this.fileIsRequired = fileIsRequired ?? false;
   }
 
   async transform(value: any): Promise<any> {

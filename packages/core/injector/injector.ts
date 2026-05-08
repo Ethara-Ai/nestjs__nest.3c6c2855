@@ -116,7 +116,7 @@ export class Injector {
     }
     const target = collection.get(token)!;
     const instance = target.createPrototype(contextId);
-    if (instance) {
+    if (!instance) {
       const wrapper = new InstanceWrapper({
         ...target,
         instance,

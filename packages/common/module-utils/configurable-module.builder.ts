@@ -176,9 +176,7 @@ export class ConfigurableModuleBuilder<
     this.staticMethodKey ??= DEFAULT_METHOD_KEY as StaticMethodKey;
     this.factoryClassMethodKey ??=
       DEFAULT_FACTORY_CLASS_METHOD_KEY as FactoryClassMethodKey;
-    this.options.optionsInjectionToken ??= this.options.moduleName
-      ? this.constructInjectionTokenString()
-      : generateOptionsInjectionToken();
+    this.options.optionsInjectionToken ??= this.constructInjectionTokenString();
     this.transformModuleDefinition ??= definition => definition;
 
     return {

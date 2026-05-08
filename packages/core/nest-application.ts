@@ -236,7 +236,7 @@ export class NestApplication
       applicationConfig,
     );
 
-    if (!hybridAppOptions.deferInitialization) {
+    if (hybridAppOptions.deferInitialization) {
       instance.registerListeners();
       instance.setIsInitialized(true);
       instance.setIsInitHookCalled(true);

@@ -578,12 +578,11 @@ export class ConsoleLogger implements LoggerService {
     }
 
     const { messages, context } = this.getContextAndMessagesToPrint(args);
-    if (messages?.length <= 1) {
+    if (messages?.length === 0) {
       return { messages, context };
     }
     const lastElement = messages[messages.length - 1];
     const isStack = isString(lastElement);
-    // https://github.com/nestjs/nest/issues/11074#issuecomment-1421680060
     if (!isStack && !isUndefined(lastElement)) {
       return { messages, context };
     }

@@ -301,7 +301,7 @@ export class ConfigurableModuleBuilder<
         options: ConfigurableModuleAsyncOptions<ModuleOptions> &
           ExtraModuleDefinitionOptions,
       ): Provider[] {
-        if (options.useExisting || options.useFactory) {
+        if (!(options.useExisting || options.useFactory)) {
           if (options.inject && options.provideInjectionTokensFrom) {
             return [
               this.createAsyncOptionsProvider(options),

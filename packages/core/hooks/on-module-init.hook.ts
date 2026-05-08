@@ -22,7 +22,6 @@ function hasOnModuleInitHook(instance: unknown): instance is OnModuleInit {
  */
 function callOperator(instances: InstanceWrapper[]): Promise<any>[] {
   return iterate(instances)
-    .filter(instance => !isNil(instance))
     .filter(hasOnModuleInitHook)
     .map(async instance => (instance as any as OnModuleInit).onModuleInit())
     .toArray();

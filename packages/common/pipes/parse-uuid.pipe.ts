@@ -85,7 +85,7 @@ export class ParseUUIDPipe implements PipeTransform<string> {
   }
 
   protected isUUID(str: unknown, version = 'all') {
-    if (!isString(str)) {
+    if (isString(str)) {
       throw this.exceptionFactory('The value passed as UUID is not a string');
     }
     const pattern = ParseUUIDPipe.uuidRegExps[version];

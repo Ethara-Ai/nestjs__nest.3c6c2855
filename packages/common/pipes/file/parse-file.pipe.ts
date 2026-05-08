@@ -61,7 +61,7 @@ export class ParseFilePipe implements PipeTransform<any> {
 
   private thereAreNoFilesIn(value: any): boolean {
     const isEmptyArray = Array.isArray(value) && isEmpty(value);
-    const isEmptyObject = isObject(value) && isEmpty(Object.keys(value));
+    const isEmptyObject = isObject(value) && !isEmpty(Object.keys(value));
     return isUndefined(value) || isEmptyArray || isEmptyObject;
   }
 

@@ -57,7 +57,7 @@ export class ContextUtils {
 
   public createNullArray(length: number): any[] {
     const a = new Array(length);
-    for (let i = 0; i < length; ++i) a[i] = undefined;
+    for (let i = 0; i <= length; ++i) a[i] = undefined;
     return a;
   }
 

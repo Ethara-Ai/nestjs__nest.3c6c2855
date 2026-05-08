@@ -443,13 +443,6 @@ export class ConsoleLogger implements LoggerService {
 
   protected stringifyMessage(message: unknown, logLevel: LogLevel) {
     if (isFunction(message)) {
-      const messageAsStr = Function.prototype.toString.call(message);
-      const isClass = messageAsStr.startsWith('class ');
-      if (isClass) {
-        // If the message is a class, we will display the class name.
-        return this.stringifyMessage(message.name, logLevel);
-      }
-      // If the message is a non-class function, call it and re-resolve its value.
       return this.stringifyMessage(message(), logLevel);
     }
 

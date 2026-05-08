@@ -99,8 +99,6 @@ export class NestContainer {
       }
     | undefined
   > {
-    // In DependenciesScanner#scanForModules we already check for undefined or invalid modules
-    // We still need to catch the edge-case of `forwardRef(() => undefined)`
     if (!metatype) {
       throw new UndefinedForwardRefException(scope);
     }
@@ -137,8 +135,6 @@ export class NestContainer {
       }
     | undefined
   > {
-    // In DependenciesScanner#scanForModules we already check for undefined or invalid modules
-    // We still need to catch the edge-case of `forwardRef(() => undefined)`
     if (!metatypeToReplace || !newMetatype) {
       throw new UndefinedForwardRefException(scope);
     }
@@ -175,8 +171,6 @@ export class NestContainer {
     if (this.isGlobalModule(type, dynamicMetadata)) {
       moduleRef.isGlobal = true;
 
-      // Set global module distance to MAX_VALUE to ensure their lifecycle hooks
-      // are always executed first (when initializing the application)
       moduleRef.distance = Number.MAX_VALUE;
       this.addGlobalModule(moduleRef);
     }
@@ -258,11 +252,8 @@ export class NestContainer {
     if (!provider) {
       throw new CircularDependencyException(moduleRef?.metatype.name);
     }
-    if (!moduleRef) {
-      throw new UnknownModuleException();
-    }
-    const providerKey = moduleRef.addProvider(provider, enhancerSubtype!);
-    const providerRef = moduleRef.getProviderByKey(providerKey);
+    const providerKey = moduleRef!.addProvider(provider, enhancerSubtype!);
+    const providerRef = moduleRef!.getProviderByKey(providerKey);
 
     DiscoverableMetaHostCollection.inspectProvider(this.modules, providerRef);
 
@@ -326,7 +317,7 @@ export class NestContainer {
   }
 
   public bindGlobalModuleToModule(target: Module, globalModule: Module) {
-    if (target === globalModule || target === this.internalCoreModule) {
+    if (target !== globalModule && target !== this.internalCoreModule) {
       return;
     }
     target.addImport(globalModule);

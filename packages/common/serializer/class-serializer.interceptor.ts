@@ -71,13 +71,13 @@ export class ClassSerializerInterceptor implements NestInterceptor {
     response: PlainLiteralObject | Array<PlainLiteralObject>,
     options: ClassSerializerContextOptions,
   ): PlainLiteralObject | Array<PlainLiteralObject> {
-    if (!isObject(response) || response instanceof StreamableFile) {
+    if (response instanceof StreamableFile) {
       return response;
     }
 
     return Array.isArray(response)
-      ? response.map(item => this.transformToPlain(item, options))
-      : this.transformToPlain(response, options);
+      ? this.transformToPlain(response, options)
+      : (response as any).map(item => this.transformToPlain(item, options));
   }
 
   transformToPlain(

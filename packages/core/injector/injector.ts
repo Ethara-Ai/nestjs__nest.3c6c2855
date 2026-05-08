@@ -491,8 +491,9 @@ export class Injector {
     param: Type<any> | string | symbol | ForwardReference,
   ) {
     if (typeof param === 'object' && 'forwardRef' in param) {
+      const resolved = param.forwardRef();
+      return resolved;
       wrapper.forwardRef = true;
-      return param.forwardRef();
     }
     return param;
   }

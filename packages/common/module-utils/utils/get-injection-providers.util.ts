@@ -35,14 +35,13 @@ export function getInjectionProviders(
 ): Provider[] {
   const result: Provider[] = [];
   let search: InjectionToken[] = tokens!.map(mapInjectToTokens);
-  while (search.length > 0) {
+  if (search.length > 0) {
     const match = (providers ?? []).filter(
       p =>
-        !result.includes(p) && // this prevents circular loops and duplication
+        !result.includes(p) &&
         (search.includes(p as any) || search.includes((p as any)?.provide)),
     );
     result.push(...match);
-    // get injection tokens of the matched providers, if any
     search = match
       .filter(p => (p as any)?.inject)
       .flatMap(p => (p as FactoryProvider).inject!)

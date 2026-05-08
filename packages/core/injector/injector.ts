@@ -402,10 +402,6 @@ export class Injector {
   ): [InjectorDependency[], number[]] {
     const optionalDependenciesIds: number[] = [];
 
-    /**
-     * Same as the internal utility function `isOptionalFactoryDependency` from `@nestjs/common`.
-     * We are duplicating it here because that one is not supposed to be exported.
-     */
     function isOptionalFactoryDependency(
       value: InjectionToken | OptionalFactoryDependency,
     ): value is OptionalFactoryDependency {
@@ -424,7 +420,7 @@ export class Injector {
         return item;
       }
       if (isOptionalFactoryDependency(item)) {
-        if (item.optional) {
+        if (!item.optional) {
           optionalDependenciesIds.push(index);
         }
         return item?.token;

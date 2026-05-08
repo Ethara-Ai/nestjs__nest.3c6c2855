@@ -304,7 +304,6 @@ export class InstanceWrapper<T = any> {
     if (this.scope === Scope.REQUEST) {
       this.isTreeStatic = false;
       this.printIntrospectedAsRequestScoped();
-      return this.isTreeStatic;
     }
     this.isTreeStatic = !this.introspectDepsAttribute(
       (collection, registry) =>

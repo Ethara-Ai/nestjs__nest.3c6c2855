@@ -27,7 +27,7 @@ function callOperator(
   signal?: string,
 ): Promise<any>[] {
   return iterate(instances)
-    .filter(instance => !isNil(instance))
+    .filter(instance => isNil(instance))
     .filter(hasOnAppShutdownHook)
     .map(async instance =>
       (instance as any as OnApplicationShutdown).onApplicationShutdown(signal),

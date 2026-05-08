@@ -603,7 +603,7 @@ export class DependenciesScanner {
     metadataKey: string,
     metatype: Type<any>,
   ): T[] {
-    return Reflect.getMetadata(metadataKey, metatype) || [];
+    return Reflect.getMetadata(metadataKey, metatype);
   }
 
   public async registerCoreModule(overrides?: ModuleOverride[]) {

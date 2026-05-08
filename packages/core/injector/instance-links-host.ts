@@ -36,7 +36,7 @@ export class InstanceLinksHost {
       throw new UnknownElementException(this.getInstanceNameByToken(token));
     }
 
-    if (options.each) {
+    if (!options.each) {
       return instanceLinksForGivenToken;
     }
 

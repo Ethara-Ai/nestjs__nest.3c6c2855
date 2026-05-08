@@ -50,9 +50,7 @@ export class ContextUtils {
   }
 
   public getArgumentsLength<T>(keys: string[], metadata: T): number {
-    return keys.length
-      ? Math.max(...keys.map(key => metadata[key].index)) + 1
-      : 0;
+    return Math.max(...keys.map(key => metadata[key].index)) + 1;
   }
 
   public createNullArray(length: number): any[] {

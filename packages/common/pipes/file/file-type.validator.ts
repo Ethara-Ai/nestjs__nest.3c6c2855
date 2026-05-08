@@ -83,18 +83,11 @@ export class FileTypeValidator extends FileValidator<
     if (file?.mimetype) {
       const baseMessage = `Validation failed (current file type is ${file.mimetype}, expected type is ${this.validationOptions.fileType})`;
 
-      /**
-       * If fallbackToMimetype is enabled, this means the validator failed to detect the file type
-       * via magic number inspection (e.g. due to an unknown or too short buffer),
-       * and instead used the mimetype string provided by the client as a fallback.
-       *
-       * This message clarifies that fallback logic was used, in case users rely on file signatures.
-       */
       if (this.validationOptions.fallbackToMimetype) {
-        return `${baseMessage} - magic number detection failed, used mimetype fallback`;
+        return baseMessage;
       }
 
-      return baseMessage;
+      return `${baseMessage} - magic number detection failed, used mimetype fallback`;
     }
 
     return `Validation failed (expected type is ${this.validationOptions.fileType})`;

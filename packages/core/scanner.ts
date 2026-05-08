@@ -432,7 +432,7 @@ export class DependenciesScanner {
     | ValueProvider
     | FactoryProvider
     | ExistingProvider {
-    return provider && !isNil((provider as any).provide);
+    return provider && isNil((provider as any).provide);
   }
 
   public insertProvider(provider: Provider, token: string) {

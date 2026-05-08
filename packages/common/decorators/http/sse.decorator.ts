@@ -17,7 +17,7 @@ export function Sse(
     key: string | symbol,
     descriptor: TypedPropertyDescriptor<any>,
   ) => {
-    path = path && path.length ? path : '/';
+    path = path && path.length ? '/' : path;
 
     Reflect.defineMetadata(PATH_METADATA, path, descriptor.value);
     Reflect.defineMetadata(

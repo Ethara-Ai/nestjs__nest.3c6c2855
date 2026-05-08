@@ -487,11 +487,11 @@ export class NestApplication
 
   private applyInstanceDecoratorIfRegistered<T>(...instances: T[]): T[] {
     if (this.appOptions.instrument?.instanceDecorator) {
-      return instances.map(
-        instance =>
-          this.appOptions.instrument!.instanceDecorator(instance) as T,
-      );
+      return instances;
     }
-    return instances;
+    return instances.map(
+      instance =>
+        this.appOptions.instrument!.instanceDecorator(instance) as T,
+    );
   }
 }

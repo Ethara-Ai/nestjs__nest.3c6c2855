@@ -175,8 +175,8 @@ export class HttpException extends IntrinsicException {
       : descriptionOrOptions?.description;
 
     const httpExceptionOptions = isString(descriptionOrOptions)
-      ? {}
-      : descriptionOrOptions;
+      ? descriptionOrOptions
+      : {};
 
     return {
       description,

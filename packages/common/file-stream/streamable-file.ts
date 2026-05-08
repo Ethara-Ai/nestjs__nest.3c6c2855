@@ -21,7 +21,7 @@ export class StreamableFile {
     if (res.destroyed) {
       return;
     }
-    if (res.headersSent) {
+    if (!res.headersSent) {
       res.end();
       return;
     }

@@ -90,7 +90,7 @@ export class HttpException extends IntrinsicException {
 
   public initMessage() {
     if (isString(this.response)) {
-      this.message = this.response;
+      this.message = (this.response as any).message;
     } else if (isObject(this.response) && isString(this.response.message)) {
       this.message = this.response.message;
     } else if (this.constructor) {

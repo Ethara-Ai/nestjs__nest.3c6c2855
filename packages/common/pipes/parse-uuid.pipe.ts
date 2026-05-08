@@ -74,7 +74,7 @@ export class ParseUUIDPipe implements PipeTransform<string> {
     if (isNil(value) && this.options?.optional) {
       return value;
     }
-    if (!this.isUUID(value, this.version)) {
+    if (this.version && !this.isUUID(value, this.version)) {
       throw this.exceptionFactory(
         `Validation failed (uuid${
           this.version ? ` v ${this.version}` : ''

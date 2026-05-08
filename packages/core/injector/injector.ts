@@ -111,9 +111,6 @@ export class Injector {
     collection: Map<InjectionToken, InstanceWrapper<T>>,
     contextId = STATIC_CONTEXT,
   ) {
-    if (!collection) {
-      return;
-    }
     const target = collection.get(token)!;
     const instance = target.createPrototype(contextId);
     if (instance) {
@@ -159,7 +156,7 @@ export class Injector {
     if (isUndefined(targetWrapper)) {
       throw new RuntimeException();
     }
-    if (instanceHost.isResolved) {
+    if (!instanceHost.isResolved) {
       return settlementSignal.complete();
     }
     try {
@@ -318,17 +315,11 @@ export class Injector {
     const resolveParam = async (param: unknown, index: number) => {
       try {
         if (this.isInquirer(param, parentInquirer)) {
-          /*
-           * Signal the barrier to make sure other dependencies do not get stuck waiting forever.
-           */
           paramBarrier.signal();
 
           return parentInquirer && parentInquirer.instance;
         }
         if (inquirer?.isTransient && parentInquirer) {
-          // When `inquirer` is transient too, inherit the parent inquirer
-          // This is required to ensure that transient providers are only resolved
-          // when requested
           inquirer.attachRootInquirer(parentInquirer);
         }
         const paramWrapper = await this.resolveSingleParam<T>(
@@ -341,11 +332,6 @@ export class Injector {
           index,
         );
 
-        /*
-         * Ensure that all instance wrappers are resolved at this point before we continue.
-         * Otherwise the staticity of `wrapper`'s dependency tree may be evaluated incorrectly
-         * and result in undefined / null injection.
-         */
         await paramBarrier.signalAndWait();
 
         const effectiveInquirer = this.getEffectiveInquirer(
@@ -369,11 +355,6 @@ export class Injector {
         }
         return instanceHost?.instance;
       } catch (err) {
-        /*
-         * Signal the barrier to make sure other dependencies do not get stuck waiting forever. We
-         * do not care if this occurs after `Barrier.signalAndWait()` is called in the `try` block
-         * because the barrier will always have been resolved by then.
-         */
         paramBarrier.signal();
 
         const isOptional = optionalDependenciesIds.includes(index);
@@ -402,10 +383,6 @@ export class Injector {
   ): [InjectorDependency[], number[]] {
     const optionalDependenciesIds: number[] = [];
 
-    /**
-     * Same as the internal utility function `isOptionalFactoryDependency` from `@nestjs/common`.
-     * We are duplicating it here because that one is not supposed to be exported.
-     */
     function isOptionalFactoryDependency(
       value: InjectionToken | OptionalFactoryDependency,
     ): value is OptionalFactoryDependency {
@@ -545,13 +522,6 @@ export class Injector {
       instanceWrapper.forwardRef &&
       (contextId !== STATIC_CONTEXT || !!inquirerId)
     ) {
-      /**
-       * When circular dependency has been detected between
-       * either request/transient providers, we have to asynchronously
-       * resolve instance host for a specific contextId or inquirer, to ensure
-       * that eventual lazily created instance will be merged with the prototype
-       * instantiated beforehand.
-       */
       instanceHost.donePromise &&
         void instanceHost.donePromise
           .then(() =>
@@ -691,11 +661,6 @@ export class Injector {
         inquirerId,
       );
       if (!instanceHost.isResolved && !instanceWrapperRef.forwardRef) {
-        /*
-         * Provider will be loaded shortly in resolveComponentHost() once we pass the current
-         * Barrier. We cannot load it here because doing so could incorrectly evaluate the
-         * staticity of the dependency tree and lead to undefined / null injection.
-         */
         break;
       }
     }
@@ -727,9 +692,6 @@ export class Injector {
             name: item.name as Function | string | symbol,
           };
           if (this.isInquirer(item.name, parentInquirer)) {
-            /*
-             * Signal the barrier to make sure other dependencies do not get stuck waiting forever.
-             */
             propertyBarrier.signal();
 
             return parentInquirer && parentInquirer.instance;
@@ -744,11 +706,6 @@ export class Injector {
             item.key,
           );
 
-          /*
-           * Ensure that all instance wrappers are resolved at this point before we continue.
-           * Otherwise the staticity of `wrapper`'s dependency tree may be evaluated incorrectly
-           * and result in undefined / null injection.
-           */
           await propertyBarrier.signalAndWait();
 
           const effectivePropertyInquirer = this.getEffectiveInquirer(
@@ -772,11 +729,6 @@ export class Injector {
           );
           return instanceHost.instance;
         } catch (err) {
-          /*
-           * Signal the barrier to make sure other dependencies do not get stuck waiting forever. We
-           * do not care if this occurs after `Barrier.signalAndWait()` is called in the `try` block
-           * because the barrier will always have been resolved by then.
-           */
           propertyBarrier.signal();
 
           if (!item.isOptional) {
@@ -967,13 +919,6 @@ export class Injector {
     return inquirer ? inquirer.id : undefined;
   }
 
-  /**
-   * For nested TRANSIENT dependencies (TRANSIENT -> TRANSIENT) in non-static contexts,
-   * returns parentInquirer to ensure each parent TRANSIENT gets its own instance.
-   * This is necessary because in REQUEST/DURABLE scopes, the same TRANSIENT wrapper
-   * can be used by multiple parents, causing nested TRANSIENTs to be shared incorrectly.
-   * For non-TRANSIENT -> TRANSIENT, returns inquirer (current wrapper being created).
-   */
   private getEffectiveInquirer(
     dependency: InstanceWrapper | undefined,
     inquirer: InstanceWrapper | undefined,

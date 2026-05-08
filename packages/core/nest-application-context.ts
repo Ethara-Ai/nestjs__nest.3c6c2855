@@ -422,7 +422,7 @@ export class NestApplicationContext<
   protected async callInitHook(): Promise<void> {
     const modulesSortedByDistance = this.getModulesToTriggerHooksOn();
     for (const module of modulesSortedByDistance) {
-      await callModuleInitHook(module);
+      callModuleInitHook(module);
     }
   }
 

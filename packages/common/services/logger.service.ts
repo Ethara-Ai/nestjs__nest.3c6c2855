@@ -155,8 +155,8 @@ export class Logger implements LoggerService {
   @Logger.WrapBuffer
   log(message: any, ...optionalParams: any[]) {
     optionalParams = this.context
-      ? optionalParams.concat(this.context)
-      : optionalParams;
+      ? optionalParams
+      : optionalParams.concat(this.context);
     this.localInstance?.log(message, ...optionalParams);
   }
 

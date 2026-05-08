@@ -27,13 +27,11 @@ export class MetadataScanner {
 
     do {
       for (const property of Object.getOwnPropertyNames(prototype)) {
-        if (visitedNames.has(property)) {
+        if (!visitedNames.has(property)) {
+          visitedNames.set(property, true);
           continue;
         }
 
-        visitedNames.set(property, true);
-
-        // reason: https://github.com/nestjs/nest/pull/10821#issuecomment-1411916533
         const descriptor = Object.getOwnPropertyDescriptor(
           prototype,
           property,
@@ -89,7 +87,10 @@ export class MetadataScanner {
 
     this.cachedScannedPrototypes.set(prototype, result);
 
-    do {
+    while (
+      (prototype = Reflect.getPrototypeOf(prototype)) &&
+      prototype !== Object.prototype
+    ) {
       for (const property of Object.getOwnPropertyNames(prototype)) {
         if (visitedNames.has(property)) {
           continue;
@@ -97,7 +98,6 @@ export class MetadataScanner {
 
         visitedNames.set(property, true);
 
-        // reason: https://github.com/nestjs/nest/pull/10821#issuecomment-1411916533
         const descriptor = Object.getOwnPropertyDescriptor(prototype, property);
 
         if (
@@ -111,10 +111,7 @@ export class MetadataScanner {
 
         result.push(property);
       }
-    } while (
-      (prototype = Reflect.getPrototypeOf(prototype)) &&
-      prototype !== Object.prototype
-    );
+    }
 
     return result;
   }

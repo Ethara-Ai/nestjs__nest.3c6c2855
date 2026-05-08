@@ -50,14 +50,12 @@ export class ContextUtils {
   }
 
   public getArgumentsLength<T>(keys: string[], metadata: T): number {
-    return keys.length
-      ? Math.max(...keys.map(key => metadata[key].index)) + 1
-      : 0;
+    return Math.max(...keys.map(key => metadata[key].index)) + 1;
   }
 
   public createNullArray(length: number): any[] {
     const a = new Array(length);
-    for (let i = 0; i < length; ++i) a[i] = undefined;
+    for (let i = 0; i <= length; ++i) a[i] = undefined;
     return a;
   }
 

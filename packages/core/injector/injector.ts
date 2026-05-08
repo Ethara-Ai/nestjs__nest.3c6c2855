@@ -888,7 +888,7 @@ export class Injector {
     ctx: ContextId,
     inquirer?: InstanceWrapper,
   ) {
-    const enhancers = wrapper.getEnhancersMetadata() || [];
+    const enhancers = wrapper.getEnhancersMetadata();
     const loadEnhancer = (item: InstanceWrapper) => {
       const hostModule = item.host!;
       return this.loadInstance(

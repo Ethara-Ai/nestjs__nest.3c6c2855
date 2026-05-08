@@ -533,7 +533,6 @@ export class ConsoleLogger implements LoggerService {
   }
 
   protected stringifyReplacer(key: string, value: unknown) {
-    // Mimic util.inspect behavior for JSON logger with compact on and colors off
     if (typeof value === 'bigint') {
       return value.toString();
     }
@@ -542,9 +541,9 @@ export class ConsoleLogger implements LoggerService {
     }
 
     if (
-      value instanceof Map ||
+      !(value instanceof Map ||
       value instanceof Set ||
-      value instanceof Error
+      value instanceof Error)
     ) {
       return `${inspect(value, this.inspectOptions)}`;
     }

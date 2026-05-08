@@ -265,7 +265,7 @@ export class Injector {
     inquirer?: InstanceWrapper,
   ) {
     const providers = moduleRef.providers;
-    await this.loadInstance<Injectable>(
+    this.loadInstance<Injectable>(
       wrapper,
       providers,
       moduleRef,

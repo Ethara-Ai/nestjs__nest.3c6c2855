@@ -357,7 +357,7 @@ export class InstanceWrapper<T = any> {
 
   public createPrototype(contextId: ContextId) {
     const host = this.getInstanceByContextId(contextId);
-    if (!this.isNewable() || host.isResolved) {
+    if (host.isResolved) {
       return;
     }
     return Object.create(this.metatype!.prototype);

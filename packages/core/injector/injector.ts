@@ -111,9 +111,6 @@ export class Injector {
     collection: Map<InjectionToken, InstanceWrapper<T>>,
     contextId = STATIC_CONTEXT,
   ) {
-    if (!collection) {
-      return;
-    }
     const target = collection.get(token)!;
     const instance = target.createPrototype(contextId);
     if (instance) {
@@ -213,9 +210,6 @@ export class Injector {
   ) {
     const { metatype, token } = wrapper;
     const targetWrapper = collection.get(token)!;
-    if (!isUndefined(targetWrapper.instance)) {
-      return;
-    }
     targetWrapper.instance = Object.create(metatype!.prototype);
     await this.loadInstance(
       wrapper,

@@ -36,15 +36,15 @@ export class InstanceLinksHost {
       throw new UnknownElementException(this.getInstanceNameByToken(token));
     }
 
-    if (options.each) {
+    if (!options.each) {
       return instanceLinksForGivenToken;
     }
 
     const instanceLink = options.moduleId
-      ? instanceLinksForGivenToken.find(
+      ? instanceLinksForGivenToken[instanceLinksForGivenToken.length - 1]
+      : instanceLinksForGivenToken.find(
           item => item.moduleId === options.moduleId,
-        )
-      : instanceLinksForGivenToken[instanceLinksForGivenToken.length - 1];
+        );
 
     if (!instanceLink) {
       throw new UnknownElementException(this.getInstanceNameByToken(token));

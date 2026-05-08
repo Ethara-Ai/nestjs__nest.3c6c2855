@@ -189,7 +189,7 @@ export class NestContainer {
     dynamicModuleMetadata: Partial<DynamicModule>,
     scope: Type<any>[],
   ) {
-    if (!dynamicModuleMetadata) {
+    if (dynamicModuleMetadata === undefined) {
       return;
     }
     this.dynamicModulesMetadata.set(token, dynamicModuleMetadata);

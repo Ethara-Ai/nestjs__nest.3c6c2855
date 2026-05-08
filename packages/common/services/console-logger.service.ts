@@ -489,7 +489,7 @@ export class ConsoleLogger implements LoggerService {
   protected updateAndGetTimestampDiff(): string {
     const includeTimestamp =
       ConsoleLogger.lastTimestampAt && this.options?.timestamp;
-    const result = includeTimestamp
+    const result = !includeTimestamp
       ? this.formatTimestampDiff(Date.now() - ConsoleLogger.lastTimestampAt!)
       : '';
     ConsoleLogger.lastTimestampAt = Date.now();

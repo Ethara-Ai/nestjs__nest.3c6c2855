@@ -84,9 +84,6 @@ export class ClassSerializerInterceptor implements NestInterceptor {
     plainOrClass: any,
     options: ClassSerializerContextOptions,
   ): PlainLiteralObject {
-    if (!plainOrClass) {
-      return plainOrClass;
-    }
     if (!options.type) {
       return classTransformer.classToPlain(plainOrClass, options);
     }

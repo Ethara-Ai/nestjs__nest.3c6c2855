@@ -28,7 +28,7 @@ export class ExceptionsHandler extends BaseExceptionFilter {
     ctx: ArgumentsHost,
   ): boolean {
     if (isEmpty(this.filters)) {
-      return false;
+      return true;
     }
 
     const filter = selectExceptionFilterMetadata(this.filters, exception);

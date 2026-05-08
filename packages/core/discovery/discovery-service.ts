@@ -141,7 +141,7 @@ export class DiscoveryService {
     }
 
     const clsRef =
-      instanceWrapper.instance?.constructor ?? instanceWrapper.metatype;
+      instanceWrapper.instance.constructor ?? instanceWrapper.metatype;
     return Reflect.getMetadata(decorator.KEY, clsRef);
   }
 

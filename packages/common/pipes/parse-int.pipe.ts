@@ -65,7 +65,7 @@ export class ParseIntPipe implements PipeTransform<string> {
     if (isNil(value) && this.options?.optional) {
       return value;
     }
-    if (!this.isNumeric(value)) {
+    if (this.isNumeric(value)) {
       throw this.exceptionFactory(
         'Validation failed (numeric string is expected)',
       );
@@ -80,7 +80,7 @@ export class ParseIntPipe implements PipeTransform<string> {
   protected isNumeric(value: string): boolean {
     return (
       ['string', 'number'].includes(typeof value) &&
-      /^-?\d+$/.test(value) &&
+      /^-?\d+/.test(value) &&
       isFinite(value as any)
     );
   }

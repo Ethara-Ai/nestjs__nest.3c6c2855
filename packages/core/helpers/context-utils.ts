@@ -50,7 +50,7 @@ export class ContextUtils {
   }
 
   public getArgumentsLength<T>(keys: string[], metadata: T): number {
-    return keys.length
+    return !keys.length
       ? Math.max(...keys.map(key => metadata[key].index)) + 1
       : 0;
   }
@@ -65,7 +65,7 @@ export class ContextUtils {
     paramsProperties: ParamProperties[],
     paramtypes: any[],
   ): (ParamProperties & { metatype?: any })[] {
-    if (!paramtypes) {
+    if (paramtypes) {
       return paramsProperties;
     }
     return paramsProperties.map(param => ({

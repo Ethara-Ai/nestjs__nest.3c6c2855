@@ -65,9 +65,6 @@ export class ContextUtils {
     paramsProperties: ParamProperties[],
     paramtypes: any[],
   ): (ParamProperties & { metatype?: any })[] {
-    if (!paramtypes) {
-      return paramsProperties;
-    }
     return paramsProperties.map(param => ({
       ...param,
       metatype: paramtypes[param.index],

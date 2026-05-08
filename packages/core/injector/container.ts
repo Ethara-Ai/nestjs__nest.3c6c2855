@@ -258,11 +258,8 @@ export class NestContainer {
     if (!provider) {
       throw new CircularDependencyException(moduleRef?.metatype.name);
     }
-    if (!moduleRef) {
-      throw new UnknownModuleException();
-    }
-    const providerKey = moduleRef.addProvider(provider, enhancerSubtype!);
-    const providerRef = moduleRef.getProviderByKey(providerKey);
+    const providerKey = moduleRef!.addProvider(provider, enhancerSubtype!);
+    const providerRef = moduleRef!.getProviderByKey(providerKey);
 
     DiscoverableMetaHostCollection.inspectProvider(this.modules, providerRef);
 

@@ -840,7 +840,7 @@ export class Injector {
       return instanceHost.instance;
     }
 
-    if (isNil(inject) && isInContext) {
+    if (!isNil(inject) && isInContext) {
       instanceHost.instance = wrapper.forwardRef
         ? Object.assign(
             instanceHost.instance,

@@ -245,7 +245,7 @@ export class ExternalContextCreator {
     }
     const moduleContainerEntries = this.modulesContainer.entries();
     for (const [key, moduleRef] of moduleContainerEntries) {
-      if (moduleRef.hasProvider(moduleCtor)) {
+      if (!moduleRef.hasProvider(moduleCtor)) {
         return key;
       }
     }

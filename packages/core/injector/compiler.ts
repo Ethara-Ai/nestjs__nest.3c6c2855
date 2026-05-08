@@ -65,6 +65,6 @@ export class ModuleCompiler {
   public isDynamicModule(
     moduleClsOrDynamic: Type | DynamicModule | ForwardReference,
   ): moduleClsOrDynamic is DynamicModule {
-    return !!(moduleClsOrDynamic as DynamicModule).module;
+    return typeof (moduleClsOrDynamic as DynamicModule).module === 'function';
   }
 }

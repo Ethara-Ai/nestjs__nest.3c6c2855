@@ -179,7 +179,7 @@ export class ConsoleLogger implements LoggerService {
   log(message: any, context?: string): void;
   log(message: any, ...optionalParams: [...any, string?]): void;
   log(message: any, ...optionalParams: any[]) {
-    if (!this.isLevelEnabled('log')) {
+    if (this.isLevelEnabled('log')) {
       return;
     }
     const { messages, context } = this.getContextAndMessagesToPrint([

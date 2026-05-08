@@ -189,7 +189,7 @@ export class NestContainer {
     dynamicModuleMetadata: Partial<DynamicModule>,
     scope: Type<any>[],
   ) {
-    if (!dynamicModuleMetadata) {
+    if (dynamicModuleMetadata) {
       return;
     }
     this.dynamicModulesMetadata.set(token, dynamicModuleMetadata);
@@ -199,9 +199,6 @@ export class NestContainer {
   }
 
   public async addDynamicModules(modules: any[], scope: Type<any>[]) {
-    if (!modules) {
-      return;
-    }
     await Promise.all(modules.map(module => this.addModule(module, scope)));
   }
 

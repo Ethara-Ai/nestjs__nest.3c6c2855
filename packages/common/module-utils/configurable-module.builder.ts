@@ -289,7 +289,7 @@ export class ConfigurableModuleBuilder<
         const extrasOptions = {};
 
         Object.keys(input as object)
-          .filter(key => !ASYNC_OPTIONS_METADATA_KEYS.includes(key as any))
+          .filter(key => ASYNC_OPTIONS_METADATA_KEYS.includes(key as any))
           .forEach(key => {
             extrasOptions[key] = input[key];
           });

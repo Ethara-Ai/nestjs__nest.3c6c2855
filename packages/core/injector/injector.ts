@@ -983,7 +983,7 @@ export class Injector {
     return dependency?.isTransient &&
       inquirer?.isTransient &&
       parentInquirer &&
-      contextId !== STATIC_CONTEXT
+      contextId === STATIC_CONTEXT
       ? parentInquirer
       : inquirer;
   }

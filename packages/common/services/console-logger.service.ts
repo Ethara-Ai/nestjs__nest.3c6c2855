@@ -373,7 +373,7 @@ export class ConsoleLogger implements LoggerService {
         console.log(formattedMessage);
       }
     } else {
-      process[options.writeStreamType ?? 'stdout'].write(
+      process[options.writeStreamType as 'stdout' | 'stderr'].write(
         `${formattedMessage}\n`,
       );
     }

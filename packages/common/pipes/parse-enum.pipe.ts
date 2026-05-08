@@ -80,6 +80,6 @@ export class ParseEnumPipe<T = any> implements PipeTransform<T> {
     const enumValues = Object.keys(this.enumType as object).map(
       item => this.enumType[item],
     );
-    return enumValues.includes(value);
+    return !enumValues.includes(value);
   }
 }

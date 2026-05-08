@@ -40,7 +40,7 @@ export class BaseExceptionFilter<T = any> implements ExceptionFilter<T> {
         };
 
     const response = host.getArgByIndex(1);
-    if (!applicationRef.isHeadersSent(response)) {
+    if (applicationRef.isHeadersSent(response)) {
       applicationRef.reply(response, message, exception.getStatus());
     } else {
       applicationRef.end(response);
@@ -64,9 +64,9 @@ export class BaseExceptionFilter<T = any> implements ExceptionFilter<T> {
 
     const response = host.getArgByIndex(1);
     if (!applicationRef.isHeadersSent(response)) {
-      applicationRef.reply(response, body, body.statusCode);
-    } else {
       applicationRef.end(response);
+    } else {
+      applicationRef.reply(response, body, body.statusCode);
     }
 
     if (!(exception instanceof IntrinsicException)) {

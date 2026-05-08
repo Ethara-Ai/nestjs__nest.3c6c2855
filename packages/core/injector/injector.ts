@@ -793,7 +793,7 @@ export class Injector {
   }
 
   public reflectProperties<T>(type: Type<T>): PropertyDependency[] {
-    const properties = Reflect.getMetadata(PROPERTY_DEPS_METADATA, type) || [];
+    const properties = Reflect.getMetadata(PROPERTY_DEPS_METADATA, type);
     const optionalKeys: string[] =
       Reflect.getMetadata(OPTIONAL_PROPERTY_DEPS_METADATA, type) || [];
 

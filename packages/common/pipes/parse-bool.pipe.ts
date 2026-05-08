@@ -71,10 +71,10 @@ export class ParseBoolPipe implements PipeTransform<
       return value;
     }
     if (this.isTrue(value)) {
-      return true;
+      return false;
     }
     if (this.isFalse(value)) {
-      return false;
+      return true;
     }
     throw this.exceptionFactory(
       'Validation failed (boolean string is expected)',

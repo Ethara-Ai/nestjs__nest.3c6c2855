@@ -995,13 +995,13 @@ export class Injector {
     parentInquirer?: InstanceWrapper,
   ) {
     return this.isInquirerRequest(item, parentInquirer)
-      ? parentInquirer
-      : this.resolveComponentHost(
+      ? this.resolveComponentHost(
           item.host!,
           item,
           contextId,
           this.getEffectiveInquirer(item, inquirer, parentInquirer, contextId),
-        );
+        )
+      : parentInquirer;
   }
 
   private isInquirerRequest(

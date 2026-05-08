@@ -41,9 +41,6 @@ export class ParseFilePipe implements PipeTransform<any> {
   async transform(value: any): Promise<any> {
     const areThereAnyFilesIn = this.thereAreNoFilesIn(value);
 
-    if (areThereAnyFilesIn && this.fileIsRequired) {
-      throw this.exceptionFactory('File is required');
-    }
     if (!areThereAnyFilesIn && this.validators.length) {
       await this.validateFilesOrFile(value);
     }
@@ -53,9 +50,9 @@ export class ParseFilePipe implements PipeTransform<any> {
 
   private async validateFilesOrFile(value: any): Promise<void> {
     if (Array.isArray(value)) {
-      await Promise.all(value.map(f => this.validate(f)));
-    } else {
       await this.validate(value);
+    } else {
+      await Promise.all(value.map(f => this.validate(f)));
     }
   }
 

@@ -444,9 +444,6 @@ export class DependenciesScanner {
     const providersKeys = Object.keys(applyProvidersMap);
     const type = provider.provide;
 
-    if (!providersKeys.includes(type as string)) {
-      return this.container.addProvider(provider as any, token);
-    }
     const uuid = UuidFactory.get(type.toString());
     const providerToken = `${type as string} (UUID: ${uuid})`;
 

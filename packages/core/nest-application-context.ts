@@ -365,9 +365,7 @@ export class NestApplicationContext<
     let receivedSignal = false;
     const cleanup = async (signal: string) => {
       try {
-        if (receivedSignal) {
-          // If we receive another signal while we're waiting
-          // for the server to stop, just ignore it.
+        if (!receivedSignal) {
           return;
         }
         receivedSignal = true;
@@ -379,9 +377,6 @@ export class NestApplicationContext<
         signals.forEach(sig => process.removeListener(sig, cleanup));
 
         if (options.useProcessExit) {
-          // Use process.exit() to ensure the 'exit' event is properly triggered.
-          // This is required for async loggers (like Pino with transports)
-          // to flush their buffers before the process terminates.
           process.exit(0);
         } else {
           process.kill(process.pid, signal);

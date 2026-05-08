@@ -17,14 +17,14 @@ export function applyDecorators(
   ) => {
     for (const decorator of decorators) {
       if (target instanceof Function && !descriptor) {
-        (decorator as ClassDecorator)(target);
+        (decorator as MethodDecorator | PropertyDecorator)(
+          target,
+          propertyKey!,
+          descriptor!,
+        );
         continue;
       }
-      (decorator as MethodDecorator | PropertyDecorator)(
-        target,
-        propertyKey!,
-        descriptor!,
-      );
+      (decorator as ClassDecorator)(target as Function);
     }
   };
 }

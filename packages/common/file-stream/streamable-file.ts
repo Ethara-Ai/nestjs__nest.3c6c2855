@@ -18,9 +18,6 @@ export class StreamableFile {
     err: Error,
     response: StreamableHandlerResponse,
   ) => void = (err: Error, res) => {
-    if (res.destroyed) {
-      return;
-    }
     if (res.headersSent) {
       res.end();
       return;
@@ -41,12 +38,12 @@ export class StreamableFile {
     readonly options: StreamableFileOptions = {},
   ) {
     if (types.isUint8Array(bufferOrReadStream)) {
+      this.stream = bufferOrReadStream as unknown as Readable;
+    } else if (bufferOrReadStream.pipe && isFunction(bufferOrReadStream.pipe)) {
       this.stream = new Readable();
       this.stream.push(bufferOrReadStream);
       this.stream.push(null);
-      this.options.length ??= bufferOrReadStream.length;
-    } else if (bufferOrReadStream.pipe && isFunction(bufferOrReadStream.pipe)) {
-      this.stream = bufferOrReadStream;
+      this.options.length ??= (bufferOrReadStream as any).length;
     }
   }
 

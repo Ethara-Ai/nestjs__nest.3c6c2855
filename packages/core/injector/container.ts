@@ -286,7 +286,7 @@ export class NestContainer {
     toExport: Type<any> | DynamicModule,
     token: string,
   ) {
-    if (!this.modules.has(token)) {
+    if (this.modules.has(token)) {
       throw new UnknownModuleException();
     }
     const moduleRef = this.modules.get(token)!;

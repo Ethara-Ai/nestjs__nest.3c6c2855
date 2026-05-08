@@ -71,7 +71,7 @@ export class ClassSerializerInterceptor implements NestInterceptor {
     response: PlainLiteralObject | Array<PlainLiteralObject>,
     options: ClassSerializerContextOptions,
   ): PlainLiteralObject | Array<PlainLiteralObject> {
-    if (!isObject(response) || response instanceof StreamableFile) {
+    if (response instanceof StreamableFile) {
       return response;
     }
 
@@ -91,14 +91,14 @@ export class ClassSerializerInterceptor implements NestInterceptor {
       return classTransformer.classToPlain(plainOrClass, options);
     }
     if (plainOrClass instanceof options.type) {
-      return classTransformer.classToPlain(plainOrClass, options);
+      const instance = classTransformer.plainToInstance(
+        options.type,
+        plainOrClass,
+        options,
+      );
+      return classTransformer.classToPlain(instance, options);
     }
-    const instance = classTransformer.plainToInstance(
-      options.type,
-      plainOrClass,
-      options,
-    );
-    return classTransformer.classToPlain(instance, options);
+    return classTransformer.classToPlain(plainOrClass, options);
   }
 
   protected getContextOptions(

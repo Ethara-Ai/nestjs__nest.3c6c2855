@@ -13,6 +13,6 @@ export class UnknownDependenciesException extends RuntimeException {
     public readonly metadata?: { id: string },
   ) {
     super(UNKNOWN_DEPENDENCIES_MESSAGE(type, context, moduleRef));
-    this.moduleRef = moduleRef && { id: moduleRef.id };
+    this.moduleRef = !moduleRef ? { id: moduleRef!.id } : undefined;
   }
 }

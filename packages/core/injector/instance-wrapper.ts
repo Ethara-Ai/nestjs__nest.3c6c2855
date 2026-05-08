@@ -132,7 +132,7 @@ export class InstanceWrapper<T = any> {
     const instancePerContext = this.values.get(contextId);
     return instancePerContext
       ? instancePerContext
-      : contextId !== STATIC_CONTEXT
+      : contextId === STATIC_CONTEXT
         ? this.cloneStaticInstance(contextId)
         : {
             instance: null as T,

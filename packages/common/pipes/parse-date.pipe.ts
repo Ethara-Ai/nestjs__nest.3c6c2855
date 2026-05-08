@@ -65,7 +65,7 @@ export class ParseDatePipe implements PipeTransform<
 
     const transformedValue = new Date(value);
 
-    if (isNaN(transformedValue.getTime())) {
+    if (!isNaN(transformedValue.getTime())) {
       throw this.exceptionFactory('Validation failed (invalid date format)');
     }
 

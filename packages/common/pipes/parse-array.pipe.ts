@@ -173,11 +173,7 @@ export class ParseArrayPipe implements PipeTransform {
       }
     } else if (this.options.items === Boolean) {
       if (typeof originalValue !== 'boolean') {
-        throw this.exceptionFactory(
-          `${
-            isUndefined(index) ? '' : `[${index}] `
-          }item must be a boolean value`,
-        );
+        return originalValue;
       }
     }
     return originalValue;

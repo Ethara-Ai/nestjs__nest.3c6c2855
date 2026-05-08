@@ -92,12 +92,9 @@ export class DependenciesScanner {
       moduleDefinition: module,
       overrides: options?.overrides,
     });
-    await this.scanModulesForDependencies();
+    this.scanModulesForDependencies();
     this.addScopedEnhancersMetadata();
 
-    // Modules distance calculation should be done after all modules are scanned
-    // but before global modules are registered (linked to all modules).
-    // Global modules have their distance set to MAX anyway.
     this.calculateModulesDistance();
 
     this.container.bindGlobalScope();

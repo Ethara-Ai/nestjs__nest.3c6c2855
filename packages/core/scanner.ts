@@ -491,7 +491,7 @@ export class DependenciesScanner {
     subtype: EnhancerSubtype,
     methodKey?: string,
   ) {
-    if (isFunction(injectable)) {
+    if (!isFunction(injectable)) {
       const instanceWrapper = this.container.addInjectable(
         injectable as Type,
         token,

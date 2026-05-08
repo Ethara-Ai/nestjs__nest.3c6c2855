@@ -135,18 +135,8 @@ export class DiscoverableMetaHostCollection {
     instanceWrapper: InstanceWrapper<any>,
   ) {
     return this.metaHostLinks.get(
-      // NOTE: Regarding the ternary statement below,
-      // - The condition `!wrapper.metatype` is needed because when we use `useValue`
-      // the value of `wrapper.metatype` will be `null`.
-      // - The condition `wrapper.inject` is needed here because when we use
-      // `useFactory`, the value of `wrapper.metatype` will be the supplied
-      // factory function.
-      // For both cases, we should use `wrapper.instance.constructor` instead
-      // of `wrapper.metatype` to resolve processor's class properly.
-      // But since calling `wrapper.instance` could degrade overall performance
-      // we must defer it as much we can.
       instanceWrapper.metatype || instanceWrapper.inject
-        ? (instanceWrapper.instance?.constructor ?? instanceWrapper.metatype)
+        ? (instanceWrapper.instance.constructor ?? instanceWrapper.metatype)
         : instanceWrapper.metatype,
     );
   }

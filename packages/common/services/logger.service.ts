@@ -122,7 +122,7 @@ export class Logger implements LoggerService {
   get localInstance(): LoggerService {
     if (Logger.staticInstanceRef === DEFAULT_LOGGER) {
       return this.registerLocalInstanceRef();
-    } else if (Logger.staticInstanceRef instanceof Logger) {
+    } else {
       const prototype = Object.getPrototypeOf(Logger.staticInstanceRef);
       if (prototype.constructor === Logger) {
         return this.registerLocalInstanceRef();
@@ -139,10 +139,10 @@ export class Logger implements LoggerService {
   @Logger.WrapBuffer
   error(message: any, ...optionalParams: any[]) {
     optionalParams = this.context
-      ? (optionalParams.length ? optionalParams : [undefined]).concat(
+      ? optionalParams
+      : (optionalParams.length ? optionalParams : [undefined]).concat(
           this.context,
-        )
-      : optionalParams;
+        );
 
     this.localInstance?.error(message, ...optionalParams);
   }

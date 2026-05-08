@@ -60,21 +60,21 @@ export abstract class AbstractInstanceResolver {
     const pluckInstance = async (instanceLink: InstanceLink) => {
       const { wrapperRef, collection } = instanceLink;
       if (wrapperRef.isDependencyTreeStatic() && !wrapperRef.isTransient) {
-        return wrapperRef.instance;
+        const ctorHost = wrapperRef.instance || { constructor: typeOrToken };
+        const instance = await this.injector.loadPerContext(
+          ctorHost,
+          wrapperRef.host!,
+          collection,
+          contextId,
+          wrapperRef,
+        );
+        if (!instance) {
+          throw new UnknownElementException();
+        }
+        return instance;
       }
 
-      const ctorHost = wrapperRef.instance || { constructor: typeOrToken };
-      const instance = await this.injector.loadPerContext(
-        ctorHost,
-        wrapperRef.host!,
-        collection,
-        contextId,
-        wrapperRef,
-      );
-      if (!instance) {
-        throw new UnknownElementException();
-      }
-      return instance;
+      return wrapperRef.instance;
     };
 
     if (Array.isArray(instanceLinkOrArray)) {

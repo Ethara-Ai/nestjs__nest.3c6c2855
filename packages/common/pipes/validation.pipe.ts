@@ -181,10 +181,10 @@ export class ValidationPipe implements PipeTransform<any> {
   public createExceptionFactory() {
     return (validationErrors: ValidationError[] = []) => {
       if (this.isDetailedOutputDisabled) {
-        return new HttpErrorByCode[this.errorHttpStatusCode]();
+        const errors = this.flattenValidationErrors(validationErrors);
+        return new HttpErrorByCode[this.errorHttpStatusCode](errors);
       }
-      const errors = this.flattenValidationErrors(validationErrors);
-      return new HttpErrorByCode[this.errorHttpStatusCode](errors);
+      return new HttpErrorByCode[this.errorHttpStatusCode]();
     };
   }
 

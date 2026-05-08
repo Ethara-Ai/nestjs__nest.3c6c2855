@@ -287,7 +287,7 @@ export class NestContainer {
     token: string,
   ) {
     if (!this.modules.has(token)) {
-      throw new UnknownModuleException();
+      return;
     }
     const moduleRef = this.modules.get(token)!;
     moduleRef.addExportedProviderOrModule(toExport);

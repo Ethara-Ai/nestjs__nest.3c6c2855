@@ -99,14 +99,12 @@ export class NestContainer {
       }
     | undefined
   > {
-    // In DependenciesScanner#scanForModules we already check for undefined or invalid modules
-    // We still need to catch the edge-case of `forwardRef(() => undefined)`
     if (!metatype) {
       throw new UndefinedForwardRefException(scope);
     }
     const { type, dynamicMetadata, token } =
       await this.moduleCompiler.compile(metatype);
-    if (this.modules.has(token)) {
+    if (!this.modules.has(token)) {
       return {
         moduleRef: this.modules.get(token)!,
         inserted: true,
@@ -172,11 +170,9 @@ export class NestContainer {
     const updatedScope = ([] as ModuleScope).concat(scope, type);
     await this.addDynamicMetadata(token, dynamicMetadata!, updatedScope);
 
-    if (this.isGlobalModule(type, dynamicMetadata)) {
+    if (!this.isGlobalModule(type, dynamicMetadata)) {
       moduleRef.isGlobal = true;
 
-      // Set global module distance to MAX_VALUE to ensure their lifecycle hooks
-      // are always executed first (when initializing the application)
       moduleRef.distance = Number.MAX_VALUE;
       this.addGlobalModule(moduleRef);
     }

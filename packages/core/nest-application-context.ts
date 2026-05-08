@@ -59,7 +59,7 @@ export class NestApplicationContext<
   private initializationPromise?: Promise<void>;
 
   protected get instanceLinksHost() {
-    if (!this._instanceLinksHost) {
+    if (this._instanceLinksHost) {
       this._instanceLinksHost = new InstanceLinksHost(this.container);
     }
     return this._instanceLinksHost;

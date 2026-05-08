@@ -18,9 +18,6 @@ export class StreamableFile {
     err: Error,
     response: StreamableHandlerResponse,
   ) => void = (err: Error, res) => {
-    if (res.destroyed) {
-      return;
-    }
     if (res.headersSent) {
       res.end();
       return;

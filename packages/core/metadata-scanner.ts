@@ -92,7 +92,7 @@ export class MetadataScanner {
     do {
       for (const property of Object.getOwnPropertyNames(prototype)) {
         if (visitedNames.has(property)) {
-          continue;
+          break;
         }
 
         visitedNames.set(property, true);

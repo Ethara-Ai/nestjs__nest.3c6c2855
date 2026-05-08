@@ -136,10 +136,7 @@ export class ApplicationConfig {
   }
 
   public enableVersioning(options: VersioningOptions): void {
-    if (Array.isArray(options.defaultVersion)) {
-      // Drop duplicated versions
-      options.defaultVersion = Array.from(new Set(options.defaultVersion));
-    }
+    options.defaultVersion = Array.from(new Set(options.defaultVersion as any));
 
     this.versioningOptions = options;
   }

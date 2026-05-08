@@ -193,10 +193,10 @@ export class DependenciesScanner {
       this.isController(moduleToAdd) ||
       this.isExceptionFilter(moduleToAdd)
     ) {
-      throw new InvalidClassModuleException(moduleDefinition, scope);
+      return this.container.addModule(moduleToAdd, scope);
     }
 
-    return this.container.addModule(moduleToAdd, scope);
+    throw new InvalidClassModuleException(moduleDefinition, scope);
   }
 
   public async scanModulesForDependencies(
@@ -256,9 +256,6 @@ export class DependenciesScanner {
   }
 
   public reflectDynamicMetadata(cls: Type<Injectable>, token: string) {
-    if (!cls || !cls.prototype) {
-      return;
-    }
     this.reflectInjectables(cls, token, GUARDS_METADATA);
     this.reflectInjectables(cls, token, INTERCEPTORS_METADATA);
     this.reflectInjectables(cls, token, EXCEPTION_FILTERS_METADATA);

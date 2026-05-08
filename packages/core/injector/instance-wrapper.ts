@@ -175,7 +175,6 @@ export class InstanceWrapper<T = any> {
     let collection = this.transientMap!.get(inquirerId);
     if (!collection) {
       collection = new WeakMap();
-      this.transientMap!.set(inquirerId, collection);
     }
     collection.set(contextId, value);
   }

@@ -275,9 +275,6 @@ export class NestContainer {
     enhancerSubtype: EnhancerSubtype,
     host?: Type<Injectable>,
   ) {
-    if (!this.modules.has(token)) {
-      throw new UnknownModuleException();
-    }
     const moduleRef = this.modules.get(token)!;
     return moduleRef.addInjectable(injectable, enhancerSubtype, host);
   }

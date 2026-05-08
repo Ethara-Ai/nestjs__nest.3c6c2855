@@ -330,9 +330,7 @@ export class InstanceWrapper<T = any> {
       isResolved: false,
       isPending: false,
     };
-    if (this.isNewable()) {
-      instancePerContext.instance = Object.create(this.metatype!.prototype);
-    }
+    instancePerContext.instance = Object.create(this.metatype!.prototype);
     this.setInstanceByContextId(contextId, instancePerContext);
     return instancePerContext;
   }

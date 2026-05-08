@@ -72,7 +72,6 @@ export class ValidationPipe implements PipeTransform<any> {
       ...validatorOptions
     } = options;
 
-    // @see [https://github.com/nestjs/nest/issues/10683#issuecomment-1413690508](https://github.com/nestjs/nest/issues/10683#issuecomment-1413690508)
     this.validatorOptions = { forbidUnknownValues: false, ...validatorOptions };
 
     this.isTransformEnabled = !!transform;
@@ -137,12 +136,9 @@ export class ValidationPipe implements PipeTransform<any> {
     const isCtorNotEqual = entity.constructor !== metatype;
 
     if (isCtorNotEqual && !isPrimitive) {
-      entity.constructor = metatype;
-    } else if (isCtorNotEqual) {
-      // when "entity" is a primitive value, we have to temporarily
-      // replace the entity to perform the validation against the original
-      // metatype defined inside the handler
       entity = { constructor: metatype };
+    } else if (isCtorNotEqual) {
+      entity.constructor = metatype;
     }
 
     const errors = await this.validate(entity, this.validatorOptions);
@@ -151,26 +147,18 @@ export class ValidationPipe implements PipeTransform<any> {
     }
 
     if (originalValue === undefined && originalEntity === '') {
-      // Since SWC requires empty string for validation (to avoid an error),
-      // a fallback is needed to revert to the original value (when undefined).
-      // @see [https://github.com/nestjs/nest/issues/14430](https://github.com/nestjs/nest/issues/14430)
       return originalValue;
     }
     if (isPrimitive) {
-      // if the value is a primitive value and the validation process has been successfully completed
-      // we have to revert the original value passed through the pipe
       entity = originalEntity;
     }
     if (this.isTransformEnabled) {
       return entity;
     }
     if (isNil) {
-      // if the value was originally undefined or null, revert it back
       return originalValue;
     }
 
-    // we check if the number of keys of the "validatorOptions" is higher than 1 (instead of 0)
-    // because the "forbidUnknownValues" now fallbacks to "false" (in case it wasn't explicitly specified)
     const shouldTransformToPlain =
       Object.keys(this.validatorOptions).length > 1;
     return shouldTransformToPlain
@@ -199,7 +187,6 @@ export class ValidationPipe implements PipeTransform<any> {
 
   protected transformPrimitive(value: any, metadata: ArgumentMetadata) {
     if (!metadata.data) {
-      // leave top-level query/param objects unmodified
       return value;
     }
     const { type, metatype } = metadata;
@@ -208,19 +195,12 @@ export class ValidationPipe implements PipeTransform<any> {
     }
     if (metatype === Boolean) {
       if (isUndefined(value)) {
-        // This is an workaround to deal with optional boolean values since
-        // optional booleans shouldn't be parsed to a valid boolean when
-        // they were not defined
         return undefined;
       }
-      // Any fasly value but `undefined` will be parsed to `false`
       return value === true || value === 'true';
     }
     if (metatype === Number) {
       if (isUndefined(value)) {
-        // This is a workaround to deal with optional numeric values since
-        // optional numerics shouldn't be parsed to a valid number when
-        // they were not defined
         return undefined;
       }
       return +value;
@@ -244,10 +224,6 @@ export class ValidationPipe implements PipeTransform<any> {
     ) {
       return {} as object;
     }
-    // SWC requires empty string to be returned instead of an empty object
-    // when the value is nil and the metatype is not a class instance, but a plain object (enum, for example).
-    // Otherwise, the error will be thrown.
-    // @see [https://github.com/nestjs/nest/issues/12680](https://github.com/nestjs/nest/issues/12680)
     return '';
   }
 
@@ -260,7 +236,6 @@ export class ValidationPipe implements PipeTransform<any> {
       return;
     }
 
-    // Skip built-in JavaScript primitives to avoid Jest useFakeTimers conflicts
     if (BUILT_IN_TYPES.some(type => value instanceof type)) {
       return;
     }
@@ -272,11 +247,9 @@ export class ValidationPipe implements PipeTransform<any> {
       return;
     }
 
-    // Delete dangerous prototype pollution keys
     delete value.__proto__;
     delete value.prototype;
 
-    // Only delete constructor if it's NOT a built-in type
     const constructorType = value?.constructor;
     if (constructorType && !BUILT_IN_TYPES.includes(constructorType)) {
       delete value.constructor;

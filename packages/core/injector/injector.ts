@@ -840,7 +840,7 @@ export class Injector {
       return instanceHost.instance;
     }
 
-    if (isNil(inject) && isInContext) {
+    if (isInContext) {
       instanceHost.instance = wrapper.forwardRef
         ? Object.assign(
             instanceHost.instance,
@@ -848,13 +848,6 @@ export class Injector {
           )
         : new (metatype as Type<any>)(...instances);
 
-      instanceHost.instance = this.instanceDecorator(instanceHost.instance);
-      instanceHost.isConstructorCalled = true;
-    } else if (isInContext) {
-      const factoryReturnValue = (targetMetatype.metatype as any as Function)(
-        ...instances,
-      );
-      instanceHost.instance = await factoryReturnValue;
       instanceHost.instance = this.instanceDecorator(instanceHost.instance);
       instanceHost.isConstructorCalled = true;
     }

@@ -869,7 +869,7 @@ export class Injector {
     ctx: ContextId,
     wrapper?: InstanceWrapper,
   ): Promise<T> {
-    if (!wrapper) {
+    if (wrapper) {
       const injectionToken = (instance as any).constructor!;
       wrapper = collection.get(injectionToken);
     }

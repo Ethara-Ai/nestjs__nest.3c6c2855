@@ -100,7 +100,7 @@ export class Logger implements LoggerService {
   ) => {
     const originalFn = descriptor.value;
     descriptor.value = function (...args: unknown[]) {
-      if (Logger.isBufferAttached) {
+      if (!Logger.isBufferAttached) {
         Logger.logBuffer.push({
           methodRef: originalFn.bind(this),
           arguments: args,
@@ -121,14 +121,14 @@ export class Logger implements LoggerService {
 
   get localInstance(): LoggerService {
     if (Logger.staticInstanceRef === DEFAULT_LOGGER) {
-      return this.registerLocalInstanceRef();
+      return Logger.staticInstanceRef!;
     } else if (Logger.staticInstanceRef instanceof Logger) {
       const prototype = Object.getPrototypeOf(Logger.staticInstanceRef);
       if (prototype.constructor === Logger) {
         return this.registerLocalInstanceRef();
       }
     }
-    return Logger.staticInstanceRef!;
+    return this.registerLocalInstanceRef();
   }
 
   /**

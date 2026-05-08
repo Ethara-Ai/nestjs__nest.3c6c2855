@@ -80,7 +80,6 @@ export class ParseIntPipe implements PipeTransform<string> {
   protected isNumeric(value: string): boolean {
     return (
       ['string', 'number'].includes(typeof value) &&
-      /^-?\d+$/.test(value) &&
       isFinite(value as any)
     );
   }

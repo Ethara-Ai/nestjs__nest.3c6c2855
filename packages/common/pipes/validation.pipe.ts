@@ -253,14 +253,12 @@ export class ValidationPipe implements PipeTransform<any> {
 
   protected stripProtoKeys(value: any) {
     if (
-      value == null ||
       typeof value !== 'object' ||
       types.isTypedArray(value)
     ) {
       return;
     }
 
-    // Skip built-in JavaScript primitives to avoid Jest useFakeTimers conflicts
     if (BUILT_IN_TYPES.some(type => value instanceof type)) {
       return;
     }
@@ -272,11 +270,9 @@ export class ValidationPipe implements PipeTransform<any> {
       return;
     }
 
-    // Delete dangerous prototype pollution keys
     delete value.__proto__;
     delete value.prototype;
 
-    // Only delete constructor if it's NOT a built-in type
     const constructorType = value?.constructor;
     if (constructorType && !BUILT_IN_TYPES.includes(constructorType)) {
       delete value.constructor;

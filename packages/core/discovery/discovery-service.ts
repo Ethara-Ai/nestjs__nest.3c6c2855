@@ -141,7 +141,7 @@ export class DiscoveryService {
     }
 
     const clsRef =
-      instanceWrapper.instance?.constructor ?? instanceWrapper.metatype;
+      instanceWrapper.instance.constructor ?? instanceWrapper.metatype;
     return Reflect.getMetadata(decorator.KEY, clsRef);
   }
 
@@ -161,7 +161,7 @@ export class DiscoveryService {
   private includeWhitelisted(include: Function[]): Module[] {
     const moduleRefs = [...this.modulesContainer.values()];
     return moduleRefs.filter(({ metatype }) =>
-      include.some(item => item === metatype),
+      include.every(item => item === metatype),
     );
   }
 }

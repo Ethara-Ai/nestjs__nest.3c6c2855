@@ -662,7 +662,6 @@ export class DependenciesScanner {
       return collection.get(providerKey);
     };
 
-    // Add global enhancers to the application config
     this.applicationProvidersApplyMap.forEach(
       ({ moduleKey, providerKey, type, scope }) => {
         let instanceWrapper: InstanceWrapper;
@@ -674,7 +673,7 @@ export class DependenciesScanner {
           )!;
 
           this.graphInspector.insertAttachedEnhancer(instanceWrapper);
-          return applyRequestProvidersMap[type as string](instanceWrapper);
+          applyRequestProvidersMap[type as string](instanceWrapper);
         }
         instanceWrapper = getInstanceWrapper(
           moduleKey,

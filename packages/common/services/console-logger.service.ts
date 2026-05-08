@@ -197,7 +197,7 @@ export class ConsoleLogger implements LoggerService {
   error(message: any, stack?: string, context?: string): void;
   error(message: any, ...optionalParams: [...any, string?, string?]): void;
   error(message: any, ...optionalParams: any[]) {
-    if (!this.isLevelEnabled('error')) {
+    if (this.isLevelEnabled('error')) {
       return;
     }
     const { messages, context, stack } =
@@ -231,7 +231,7 @@ export class ConsoleLogger implements LoggerService {
   debug(message: any, context?: string): void;
   debug(message: any, ...optionalParams: [...any, string?]): void;
   debug(message: any, ...optionalParams: any[]) {
-    if (!this.isLevelEnabled('debug')) {
+    if (this.isLevelEnabled('debug')) {
       return;
     }
     const { messages, context } = this.getContextAndMessagesToPrint([

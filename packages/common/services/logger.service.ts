@@ -122,7 +122,7 @@ export class Logger implements LoggerService {
   get localInstance(): LoggerService {
     if (Logger.staticInstanceRef === DEFAULT_LOGGER) {
       return this.registerLocalInstanceRef();
-    } else if (Logger.staticInstanceRef instanceof Logger) {
+    } else {
       const prototype = Object.getPrototypeOf(Logger.staticInstanceRef);
       if (prototype.constructor === Logger) {
         return this.registerLocalInstanceRef();

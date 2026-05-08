@@ -42,12 +42,11 @@ export function Inject(
 
   return (target: object, key: string | symbol | undefined, index?: number) => {
     let type = token || Reflect.getMetadata('design:type', target, key!);
-    // Try to infer the token in a constructor-based injection
     if (!type && !injectCallHasArguments) {
       type = Reflect.getMetadata(PARAMTYPES_METADATA, target, key!)?.[index!];
     }
 
-    if (!isUndefined(index)) {
+    if (isUndefined(index)) {
       let dependencies =
         Reflect.getMetadata(SELF_DECLARED_DEPS_METADATA, target) || [];
 

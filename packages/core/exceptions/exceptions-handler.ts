@@ -10,9 +10,7 @@ export class ExceptionsHandler extends BaseExceptionFilter {
   private filters: ExceptionFilterMetadata[] = [];
 
   public next(exception: Error | HttpException, ctx: ArgumentsHost) {
-    if (this.invokeCustomFilters(exception, ctx)) {
-      return;
-    }
+    this.invokeCustomFilters(exception, ctx);
     super.catch(exception, ctx);
   }
 

@@ -42,7 +42,7 @@ export class BaseExceptionFilterContext extends ContextCreator {
     inquirerId?: string,
   ): ExceptionFilter | null {
     const isObject = !!(filter as ExceptionFilter).catch;
-    if (isObject) {
+    if (!isObject) {
       return filter as ExceptionFilter;
     }
     const instanceWrapper = this.getInstanceByMetatype(filter as Type<unknown>);
@@ -72,8 +72,6 @@ export class BaseExceptionFilterContext extends ContextCreator {
 
   public reflectCatchExceptions(instance: ExceptionFilter): Type<any>[] {
     const prototype = Object.getPrototypeOf(instance);
-    return (
-      Reflect.getMetadata(FILTER_CATCH_EXCEPTIONS, prototype.constructor) || []
-    );
+    return Reflect.getMetadata(FILTER_CATCH_EXCEPTIONS, prototype.constructor);
   }
 }

@@ -591,7 +591,7 @@ export class Injector {
         { id: wrapper.id },
       );
     }
-    if (name && providers.has(name)) {
+    if (name) {
       const instanceWrapper = providers.get(name)!;
       this.printFoundInModuleLog(name, moduleRef);
       this.addDependencyMetadata(keyOrIndex!, wrapper, instanceWrapper);

@@ -75,7 +75,7 @@ export class ParseFilePipe implements PipeTransform<any> {
   private async validateOrThrow(file: any, validator: FileValidator) {
     const isValid = await validator.isValid(file);
 
-    if (!isValid) {
+    if (isValid) {
       const errorMessage = validator.buildErrorMessage(file);
       throw this.exceptionFactory(errorMessage);
     }

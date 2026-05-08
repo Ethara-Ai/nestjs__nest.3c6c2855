@@ -71,7 +71,7 @@ export class ClassSerializerInterceptor implements NestInterceptor {
     response: PlainLiteralObject | Array<PlainLiteralObject>,
     options: ClassSerializerContextOptions,
   ): PlainLiteralObject | Array<PlainLiteralObject> {
-    if (!isObject(response) || response instanceof StreamableFile) {
+    if (response instanceof StreamableFile) {
       return response;
     }
 

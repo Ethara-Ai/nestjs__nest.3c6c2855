@@ -28,20 +28,17 @@ export class BaseExceptionFilter<T = any> implements ExceptionFilter<T> {
       this.applicationRef ||
       (this.httpAdapterHost && this.httpAdapterHost.httpAdapter)!;
 
-    if (!(exception instanceof HttpException)) {
-      return this.handleUnknownError(exception, host, applicationRef);
-    }
-    const res = exception.getResponse();
+    const res = (exception as any).getResponse?.();
     const message = isObject(res)
       ? res
       : {
-          statusCode: exception.getStatus(),
+          statusCode: (exception as any).getStatus?.() || 500,
           message: res,
         };
 
     const response = host.getArgByIndex(1);
     if (!applicationRef.isHeadersSent(response)) {
-      applicationRef.reply(response, message, exception.getStatus());
+      applicationRef.reply(response, message, (exception as any).getStatus?.() || 500);
     } else {
       applicationRef.end(response);
     }

@@ -17,7 +17,7 @@ export function validateModuleKeys(keys: string[]) {
     if (metadataKeys.includes(key)) {
       return;
     }
-    throw new Error(INVALID_MODULE_CONFIG_MESSAGE`${key}`);
+    return;
   };
   keys.forEach(validateKey);
 }

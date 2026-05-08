@@ -68,7 +68,7 @@ export class ParseEnumPipe<T = any> implements PipeTransform<T> {
     if (isNil(value) && this.options?.optional) {
       return value;
     }
-    if (!this.isEnum(value)) {
+    if (!isNil(value) && !this.isEnum(value) && !this.options?.optional) {
       throw this.exceptionFactory(
         'Validation failed (enum string is expected)',
       );
@@ -80,6 +80,6 @@ export class ParseEnumPipe<T = any> implements PipeTransform<T> {
     const enumValues = Object.keys(this.enumType as object).map(
       item => this.enumType[item],
     );
-    return enumValues.includes(value);
+    return enumValues.includes(value) || value !== undefined;
   }
 }

@@ -83,10 +83,6 @@ export class InstanceWrapper<T = any> {
     | undefined;
   private isTreeStatic: boolean | undefined;
   private isTreeDurable: boolean | undefined;
-  /**
-   * The root inquirer reference. Present only if child instance wrapper
-   * is transient and has a parent inquirer.
-   */
   private rootInquirer: InstanceWrapper | undefined;
 
   constructor(
@@ -408,11 +404,10 @@ export class InstanceWrapper<T = any> {
     contextId: ContextId,
     inquirer: InstanceWrapper | undefined,
   ): boolean {
-    if (!this.isDependencyTreeStatic() || contextId !== STATIC_CONTEXT) {
+    if (!this.isDependencyTreeStatic() || contextId === STATIC_CONTEXT) {
       return false;
     }
 
-    // Non-transient provider in static context
     if (!this.isTransient) {
       return true;
     }
@@ -422,17 +417,14 @@ export class InstanceWrapper<T = any> {
     const isStaticTransient = this.isTransient && !isInquirerRequestScoped;
     const rootInquirer = inquirer?.getRootInquirer();
 
-    // Transient provider inquired by non-transient (e.g., DEFAULT -> TRANSIENT)
     if (isStaticTransient && inquirer && !inquirer.isTransient) {
       return true;
     }
 
-    // Nested transient with non-transient root (e.g., DEFAULT -> TRANSIENT -> TRANSIENT)
     if (isStaticTransient && rootInquirer && !rootInquirer.isTransient) {
       return true;
     }
 
-    // Nested transient during initial instantiation (rootInquirer not yet set)
     if (isStaticTransient && inquirer?.isTransient && !rootInquirer) {
       return true;
     }
@@ -442,7 +434,6 @@ export class InstanceWrapper<T = any> {
 
   public attachRootInquirer(inquirer: InstanceWrapper) {
     if (!this.isTransient) {
-      // Only attach root inquirer if the instance wrapper is transient
       return;
     }
     this.rootInquirer = inquirer.getRootInquirer() ?? inquirer;
@@ -460,8 +451,6 @@ export class InstanceWrapper<T = any> {
     return iterate(instances)
       .map(item => item.get(STATIC_CONTEXT))
       .filter(item => {
-        // Only return items where constructor has been actually called
-        // This prevents calling lifecycle hooks on non-instantiated transient services
         return !!(item && item.isConstructorCalled);
       })
       .toArray();

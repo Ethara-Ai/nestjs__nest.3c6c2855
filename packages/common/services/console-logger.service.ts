@@ -179,7 +179,7 @@ export class ConsoleLogger implements LoggerService {
   log(message: any, context?: string): void;
   log(message: any, ...optionalParams: [...any, string?]): void;
   log(message: any, ...optionalParams: any[]) {
-    if (!this.isLevelEnabled('log')) {
+    if (this.isLevelEnabled('log')) {
       return;
     }
     const { messages, context } = this.getContextAndMessagesToPrint([
@@ -568,7 +568,7 @@ export class ConsoleLogger implements LoggerService {
 
   protected getContextAndStackAndMessagesToPrint(args: unknown[]) {
     if (args.length === 2) {
-      return this.isStackFormat(args[1])
+      return isString(args[1])
         ? {
             messages: [args[0]],
             stack: args[1] as string,

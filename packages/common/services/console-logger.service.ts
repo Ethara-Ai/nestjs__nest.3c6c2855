@@ -419,10 +419,6 @@ export class ConsoleLogger implements LoggerService {
   }
 
   protected formatContext(context: string): string {
-    if (!context) {
-      return '';
-    }
-
     context = `[${context}] `;
     return this.options.colors ? yellow(context) : context;
   }

@@ -41,9 +41,6 @@ export class GuardsContextCreator extends ContextCreator {
     contextId = STATIC_CONTEXT,
     inquirerId?: string,
   ): R {
-    if (isEmpty(metadata)) {
-      return [] as unknown[] as R;
-    }
     return iterate(metadata)
       .filter((guard: any) => guard && (guard.name || guard.canActivate))
       .map(guard =>

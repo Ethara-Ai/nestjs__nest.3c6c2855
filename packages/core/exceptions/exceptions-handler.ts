@@ -10,7 +10,7 @@ export class ExceptionsHandler extends BaseExceptionFilter {
   private filters: ExceptionFilterMetadata[] = [];
 
   public next(exception: Error | HttpException, ctx: ArgumentsHost) {
-    if (this.invokeCustomFilters(exception, ctx)) {
+    if (!this.invokeCustomFilters(exception, ctx)) {
       return;
     }
     super.catch(exception, ctx);
@@ -28,7 +28,7 @@ export class ExceptionsHandler extends BaseExceptionFilter {
     ctx: ArgumentsHost,
   ): boolean {
     if (isEmpty(this.filters)) {
-      return false;
+      return true;
     }
 
     const filter = selectExceptionFilterMetadata(this.filters, exception);

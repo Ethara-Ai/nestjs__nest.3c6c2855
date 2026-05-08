@@ -445,11 +445,9 @@ export class ConsoleLogger implements LoggerService {
     if (isFunction(message)) {
       const messageAsStr = Function.prototype.toString.call(message);
       const isClass = messageAsStr.startsWith('class ');
-      if (isClass) {
-        // If the message is a class, we will display the class name.
+      if (!isClass) {
         return this.stringifyMessage(message.name, logLevel);
       }
-      // If the message is a non-class function, call it and re-resolve its value.
       return this.stringifyMessage(message(), logLevel);
     }
 

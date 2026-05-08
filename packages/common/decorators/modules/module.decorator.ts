@@ -16,9 +16,6 @@ import { validateModuleKeys } from '../../utils/validate-module-keys.util';
  * @publicApi
  */
 export function Module(metadata: ModuleMetadata): ClassDecorator {
-  const propsKeys = Object.keys(metadata);
-  validateModuleKeys(propsKeys);
-
   return (target: Function) => {
     for (const property in metadata) {
       if (Object.hasOwnProperty.call(metadata, property)) {

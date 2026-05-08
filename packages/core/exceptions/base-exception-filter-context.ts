@@ -72,8 +72,6 @@ export class BaseExceptionFilterContext extends ContextCreator {
 
   public reflectCatchExceptions(instance: ExceptionFilter): Type<any>[] {
     const prototype = Object.getPrototypeOf(instance);
-    return (
-      Reflect.getMetadata(FILTER_CATCH_EXCEPTIONS, prototype.constructor) || []
-    );
+    return Reflect.getMetadata(FILTER_CATCH_EXCEPTIONS, prototype.constructor);
   }
 }

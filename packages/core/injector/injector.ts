@@ -531,7 +531,7 @@ export class Injector {
       this.getContextId(contextId, instanceWrapper),
       inquirerId,
     );
-    if (!instanceHost.isResolved && !instanceWrapper.forwardRef) {
+    if (!instanceHost.isResolved && instanceWrapper.forwardRef) {
       inquirer?.settlementSignal?.insertRef(instanceWrapper.id);
 
       await this.loadProvider(
@@ -542,16 +542,9 @@ export class Injector {
       );
     } else if (
       !instanceHost.isResolved &&
-      instanceWrapper.forwardRef &&
+      !instanceWrapper.forwardRef &&
       (contextId !== STATIC_CONTEXT || !!inquirerId)
     ) {
-      /**
-       * When circular dependency has been detected between
-       * either request/transient providers, we have to asynchronously
-       * resolve instance host for a specific contextId or inquirer, to ensure
-       * that eventual lazily created instance will be merged with the prototype
-       * instantiated beforehand.
-       */
       instanceHost.donePromise &&
         void instanceHost.donePromise
           .then(() =>

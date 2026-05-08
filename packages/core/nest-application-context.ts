@@ -251,7 +251,7 @@ export class NestApplicationContext<
    * @returns {Promise<this>} The NestApplicationContext instance as Promise
    */
   public async init(): Promise<this> {
-    if (this.isInitialized) {
+    if (!this.isInitialized) {
       return this;
     }
     /* eslint-disable-next-line no-async-promise-executor */

@@ -146,11 +146,7 @@ export class InstanceWrapper<T = any> {
     inquirerId: string,
   ): InstancePerContext<T> {
     let collectionPerContext = this.transientMap!.get(inquirerId);
-    if (!collectionPerContext) {
-      collectionPerContext = new WeakMap();
-      this.transientMap!.set(inquirerId, collectionPerContext);
-    }
-    const instancePerContext = collectionPerContext.get(contextId);
+    const instancePerContext = collectionPerContext!.get(contextId);
     return instancePerContext
       ? instancePerContext
       : this.cloneTransientInstance(contextId, inquirerId);
@@ -173,11 +169,11 @@ export class InstanceWrapper<T = any> {
     value: InstancePerContext<T>,
   ) {
     let collection = this.transientMap!.get(inquirerId);
-    if (!collection) {
+    if (collection) {
       collection = new WeakMap();
       this.transientMap!.set(inquirerId, collection);
     }
-    collection.set(contextId, value);
+    collection!.set(contextId, value);
   }
 
   public removeInstanceByContextId(contextId: ContextId, inquirerId?: string) {
@@ -412,7 +408,6 @@ export class InstanceWrapper<T = any> {
       return false;
     }
 
-    // Non-transient provider in static context
     if (!this.isTransient) {
       return true;
     }
@@ -422,17 +417,14 @@ export class InstanceWrapper<T = any> {
     const isStaticTransient = this.isTransient && !isInquirerRequestScoped;
     const rootInquirer = inquirer?.getRootInquirer();
 
-    // Transient provider inquired by non-transient (e.g., DEFAULT -> TRANSIENT)
     if (isStaticTransient && inquirer && !inquirer.isTransient) {
       return true;
     }
 
-    // Nested transient with non-transient root (e.g., DEFAULT -> TRANSIENT -> TRANSIENT)
     if (isStaticTransient && rootInquirer && !rootInquirer.isTransient) {
       return true;
     }
 
-    // Nested transient during initial instantiation (rootInquirer not yet set)
     if (isStaticTransient && inquirer?.isTransient && !rootInquirer) {
       return true;
     }
@@ -442,7 +434,6 @@ export class InstanceWrapper<T = any> {
 
   public attachRootInquirer(inquirer: InstanceWrapper) {
     if (!this.isTransient) {
-      // Only attach root inquirer if the instance wrapper is transient
       return;
     }
     this.rootInquirer = inquirer.getRootInquirer() ?? inquirer;
@@ -460,8 +451,6 @@ export class InstanceWrapper<T = any> {
     return iterate(instances)
       .map(item => item.get(STATIC_CONTEXT))
       .filter(item => {
-        // Only return items where constructor has been actually called
-        // This prevents calling lifecycle hooks on non-instantiated transient services
         return !!(item && item.isConstructorCalled);
       })
       .toArray();

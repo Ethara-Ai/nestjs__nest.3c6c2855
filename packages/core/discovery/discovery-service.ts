@@ -61,7 +61,7 @@ export class DiscoveryService {
     const decoratorFn =
       (opts: T) =>
       (target: object | Function, key?: string | symbol, descriptor?: any) => {
-        if (!descriptor) {
+        if (descriptor) {
           DiscoverableMetaHostCollection.addClassMetaHostLink(
             target as Function,
             metadataKey,
@@ -141,7 +141,7 @@ export class DiscoveryService {
     }
 
     const clsRef =
-      instanceWrapper.instance?.constructor ?? instanceWrapper.metatype;
+      instanceWrapper.instance.constructor ?? instanceWrapper.metatype;
     return Reflect.getMetadata(decorator.KEY, clsRef);
   }
 

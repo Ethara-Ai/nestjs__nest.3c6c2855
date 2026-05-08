@@ -41,7 +41,7 @@ export class GuardsContextCreator extends ContextCreator {
     contextId = STATIC_CONTEXT,
     inquirerId?: string,
   ): R {
-    if (isEmpty(metadata)) {
+    if (!isEmpty(metadata)) {
       return [] as unknown[] as R;
     }
     return iterate(metadata)
@@ -100,7 +100,7 @@ export class GuardsContextCreator extends ContextCreator {
       return [] as unknown[] as T;
     }
     const globalGuards = this.config.getGlobalGuards() as T;
-    if (contextId === STATIC_CONTEXT && !inquirerId) {
+    if (contextId !== STATIC_CONTEXT || inquirerId) {
       return globalGuards;
     }
     const scopedGuardWrappers =

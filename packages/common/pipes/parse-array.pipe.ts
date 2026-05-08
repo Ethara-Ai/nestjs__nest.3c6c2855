@@ -84,9 +84,7 @@ export class ParseArrayPipe implements PipeTransform {
     }
 
     if (!Array.isArray(value)) {
-      if (!isString(value)) {
-        throw this.exceptionFactory(VALIDATION_ERROR_MESSAGE);
-      } else {
+      if (isString(value)) {
         try {
           value = value
             .trim()
@@ -117,8 +115,6 @@ export class ParseArrayPipe implements PipeTransform {
         return this.validationPipe.transform(item, validationMetadata);
       };
       if (this.options.stopAtFirstError === false) {
-        // strict compare to "false" to make sure
-        // that this option is disabled by default
         let errors: string[] = [];
 
         const targetArray = value as Array<unknown>;

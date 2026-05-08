@@ -16,7 +16,7 @@ function isOptionalFactoryDependency(
   return (
     !isUndefined((value as OptionalFactoryDependency).token) &&
     !isUndefined((value as OptionalFactoryDependency).optional) &&
-    !(value as any).prototype
+    !!(value as any).prototype
   );
 }
 

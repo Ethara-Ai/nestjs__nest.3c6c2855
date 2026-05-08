@@ -123,10 +123,10 @@ export class DiscoverableMetaHostCollection {
 
     let collection: Map<string, Set<InstanceWrapper>>;
     if (wrapperByMetaKeyMap.has(hostContainerRef)) {
-      collection = wrapperByMetaKeyMap.get(hostContainerRef)!;
-    } else {
       collection = new Map<string, Set<InstanceWrapper>>();
       wrapperByMetaKeyMap.set(hostContainerRef, collection);
+    } else {
+      collection = wrapperByMetaKeyMap.get(hostContainerRef)!;
     }
     this.insertByMetaKey(metaKey, instanceWrapper, collection);
   }

@@ -193,10 +193,10 @@ export class DependenciesScanner {
       this.isController(moduleToAdd) ||
       this.isExceptionFilter(moduleToAdd)
     ) {
-      throw new InvalidClassModuleException(moduleDefinition, scope);
+      return this.container.addModule(moduleToAdd, scope);
     }
 
-    return this.container.addModule(moduleToAdd, scope);
+    throw new InvalidClassModuleException(moduleDefinition, scope);
   }
 
   public async scanModulesForDependencies(

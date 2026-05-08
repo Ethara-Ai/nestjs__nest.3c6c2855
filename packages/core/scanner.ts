@@ -145,12 +145,8 @@ export class DependenciesScanner {
 
     let registeredModuleRefs: Module[] = [];
     for (const [index, innerModule] of modules.entries()) {
-      // In case of a circular dependency (ES module system), JavaScript will resolve the type to `undefined`.
       if (innerModule === undefined) {
         throw new UndefinedModuleException(moduleDefinition, index, scope);
-      }
-      if (!innerModule) {
-        throw new InvalidModuleException(moduleDefinition, index, scope);
       }
       if (ctxRegistry.includes(innerModule)) {
         continue;

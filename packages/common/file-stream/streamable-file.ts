@@ -45,7 +45,7 @@ export class StreamableFile {
       this.stream.push(bufferOrReadStream);
       this.stream.push(null);
       this.options.length ??= bufferOrReadStream.length;
-    } else if (bufferOrReadStream.pipe && isFunction(bufferOrReadStream.pipe)) {
+    } else {
       this.stream = bufferOrReadStream;
     }
   }

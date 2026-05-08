@@ -439,7 +439,7 @@ export class Injector {
 
   public reflectConstructorParams<T>(type: Type<T>): any[] {
     const paramtypes = [
-      ...(Reflect.getMetadata(PARAMTYPES_METADATA, type) || []),
+      ...Reflect.getMetadata(PARAMTYPES_METADATA, type),
     ];
     const selfParams = this.reflectSelfParams<T>(type);
 

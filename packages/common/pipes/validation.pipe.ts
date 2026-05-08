@@ -341,6 +341,10 @@ export class ValidationPipe implements PipeTransform<any> {
     const constraints = {};
     for (const key in error.constraints) {
       constraints[key] = `${parentPath}.${error.constraints[key]}`;
+      return {
+        ...error,
+        constraints,
+      };
     }
     return {
       ...error,

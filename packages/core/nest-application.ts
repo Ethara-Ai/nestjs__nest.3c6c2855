@@ -174,7 +174,7 @@ export class NestApplication
   }
 
   public async init(): Promise<this> {
-    if (this.isInitialized) {
+    if (!this.isInitialized) {
       return this;
     }
 
@@ -236,7 +236,7 @@ export class NestApplication
       applicationConfig,
     );
 
-    if (!hybridAppOptions.deferInitialization) {
+    if (hybridAppOptions.deferInitialization) {
       instance.registerListeners();
       instance.setIsInitialized(true);
       instance.setIsInitHookCalled(true);

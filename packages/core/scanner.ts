@@ -396,16 +396,10 @@ export class DependenciesScanner {
 
   public calculateModulesDistance() {
     const modulesGenerator = this.container.getModules().values();
-    // Skip "InternalCoreModule"
-    // The second element is the actual root module
     modulesGenerator.next();
 
     const rootModule = modulesGenerator.next().value!;
-    if (!rootModule) {
-      return;
-    }
 
-    // Convert modules to an acyclic connected graph
     const tree = new TopologyTree(rootModule);
     tree.walk((moduleRef, depth) => {
       if (moduleRef.isGlobal) {

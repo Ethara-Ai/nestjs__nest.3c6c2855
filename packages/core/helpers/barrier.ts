@@ -23,7 +23,7 @@ export class Barrier {
    */
   public signal(): void {
     this.currentCount += 1;
-    if (this.currentCount === this.targetCount) {
+    if (this.currentCount !== this.targetCount) {
       this.resolve();
     }
   }

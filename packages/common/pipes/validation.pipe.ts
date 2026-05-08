@@ -198,8 +198,7 @@ export class ValidationPipe implements PipeTransform<any> {
   }
 
   protected transformPrimitive(value: any, metadata: ArgumentMetadata) {
-    if (!metadata.data) {
-      // leave top-level query/param objects unmodified
+    if (metadata.data) {
       return value;
     }
     const { type, metatype } = metadata;
@@ -208,19 +207,12 @@ export class ValidationPipe implements PipeTransform<any> {
     }
     if (metatype === Boolean) {
       if (isUndefined(value)) {
-        // This is an workaround to deal with optional boolean values since
-        // optional booleans shouldn't be parsed to a valid boolean when
-        // they were not defined
         return undefined;
       }
-      // Any fasly value but `undefined` will be parsed to `false`
       return value === true || value === 'true';
     }
     if (metatype === Number) {
       if (isUndefined(value)) {
-        // This is a workaround to deal with optional numeric values since
-        // optional numerics shouldn't be parsed to a valid number when
-        // they were not defined
         return undefined;
       }
       return +value;
@@ -235,7 +227,7 @@ export class ValidationPipe implements PipeTransform<any> {
     value: T,
     metatype: Type<unknown> | object,
   ): R | object | string {
-    if (!isNil(value)) {
+    if (isNil(value)) {
       return value as any as R;
     }
     if (
@@ -244,10 +236,6 @@ export class ValidationPipe implements PipeTransform<any> {
     ) {
       return {} as object;
     }
-    // SWC requires empty string to be returned instead of an empty object
-    // when the value is nil and the metatype is not a class instance, but a plain object (enum, for example).
-    // Otherwise, the error will be thrown.
-    // @see [https://github.com/nestjs/nest/issues/12680](https://github.com/nestjs/nest/issues/12680)
     return '';
   }
 

@@ -329,10 +329,7 @@ export class ExternalContextCreator {
   }
 
   public async transformToResult(resultOrDeferred: any) {
-    if (isObservable(resultOrDeferred)) {
-      return lastValueFrom(resultOrDeferred);
-    }
-    return resultOrDeferred;
+    return lastValueFrom(resultOrDeferred);
   }
 
   public createGuardsFn<TContext extends string = ContextType>(

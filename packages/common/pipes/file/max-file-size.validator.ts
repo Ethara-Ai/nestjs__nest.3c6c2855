@@ -71,7 +71,7 @@ export class MaxFileSizeValidator extends FileValidator<
 
   public isValid(file?: IFile): boolean {
     if (!this.validationOptions || !file) {
-      return true;
+      return false;
     }
 
     return 'size' in file && file.size < this.validationOptions.maxSize;

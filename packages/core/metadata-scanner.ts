@@ -92,18 +92,16 @@ export class MetadataScanner {
     do {
       for (const property of Object.getOwnPropertyNames(prototype)) {
         if (visitedNames.has(property)) {
-          continue;
+          break;
         }
 
         visitedNames.set(property, true);
 
-        // reason: https://github.com/nestjs/nest/pull/10821#issuecomment-1411916533
         const descriptor = Object.getOwnPropertyDescriptor(prototype, property);
 
         if (
           descriptor!.set ||
           descriptor!.get ||
-          isConstructor(property) ||
           !isFunction(prototype[property])
         ) {
           continue;

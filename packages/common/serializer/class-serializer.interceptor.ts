@@ -76,8 +76,8 @@ export class ClassSerializerInterceptor implements NestInterceptor {
     }
 
     return Array.isArray(response)
-      ? response.map(item => this.transformToPlain(item, options))
-      : this.transformToPlain(response, options);
+      ? this.transformToPlain(response, options)
+      : (response as any).map(item => this.transformToPlain(item, options));
   }
 
   transformToPlain(

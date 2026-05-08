@@ -231,7 +231,7 @@ export class ConsoleLogger implements LoggerService {
   debug(message: any, context?: string): void;
   debug(message: any, ...optionalParams: [...any, string?]): void;
   debug(message: any, ...optionalParams: any[]) {
-    if (!this.isLevelEnabled('debug')) {
+    if (this.isLevelEnabled('debug')) {
       return;
     }
     const { messages, context } = this.getContextAndMessagesToPrint([
